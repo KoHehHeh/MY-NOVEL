@@ -1,732 +1,660 @@
-<!doctype html>
-<html lang="th">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>แปลนิยาย</title>
+<title>คลังศัพท์นิยายจีน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Personal glossary tool for a Chinese web novel translator. Keep Chinese terms with Thai transliterations, extract new repeated terms from pasted Chinese text, generate a translation prompt from the glossary automatically, and check a Thai translation against it. Autosaves, with JSON export and import. Similar to a translation term base.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#f7f5f0;--card:#fff;--tx:#252525;--mute:#76726a;--ac:#8a5a20;--acx:#fff;--soft:#f1e8da;--bd:#e0dbd0;--err:#c92a2a;--ok:#2b8a3e}
-@media(prefers-color-scheme:dark){:root{--bg:#16171a;--card:#202226;--tx:#e8e6e1;--mute:#9a978f;--ac:#d9a35c;--acx:#1b1408;--soft:#2e2a22;--bd:#35383e;--err:#ff8787;--ok:#69db7c}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif;line-height:1.55;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 14px;display:flex;gap:8px;align-items:center}
-header select{flex:1;font-weight:600}
-main{max-width:820px;margin:0 auto;padding:14px}
-h2{font-size:1.25rem;margin:4px 0 2px}
-h3{font-size:.95rem;margin:18px 0 6px}
-.sub{color:var(--mute);font-size:.82rem}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
-.item{padding:12px 14px;border-top:1px solid var(--bd);display:flex;gap:10px;align-items:center;justify-content:space-between;cursor:pointer}
+/* Layout: one centered column with a persistent header, three tab panels, and a bottom tab bar */
+:root{
+  --bg:#f7f3ec; --card:#fffdf9; --fg:#2b2218; --muted:#7a6a58; --line:#e6dccd;
+  --accent:#8a6540; --accent-fg:#fffaf2; --accent-soft:#efe3d2;
+  --c1:#8a5a00; --c1bg:#fff3cf; --c1line:#f1dc92;
+  --c2:#0f6b4f; --c2bg:#dff6ec; --c2line:#a7e3cb;
+  --c3:#3b4fa8; --c3bg:#e6eafc; --c3line:#bcc6f1;
+  --c4:#9a3a6a; --c4bg:#fbe5ef; --c4line:#f0bdd5;
+  --danger:#b3261e; --ok:#0f6b4f;
+  --font:'Noto Sans Thai','Noto Sans SC',system-ui,sans-serif;
+  --zh:'Noto Sans SC','Noto Sans Thai',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17130f; --card:#211b15; --fg:#f1e8da; --muted:#a8977f; --line:#3a3026;
+  --accent:#c79a68; --accent-fg:#1d140b; --accent-soft:#34281c;
+  --c1:#f0cf72; --c1bg:#3a2f12; --c1line:#5b4a1b;
+  --c2:#7fdcb7; --c2bg:#12342a; --c2line:#1f5c48;
+  --c3:#a9b7ff; --c3bg:#1f2547; --c3line:#33407f;
+  --c4:#f3a9c9; --c4bg:#40182d; --c4line:#6d2c4f;
+  --danger:#ff8a80; --ok:#7fdcb7; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17130f; --card:#211b15; --fg:#f1e8da; --muted:#a8977f; --line:#3a3026;
+  --accent:#c79a68; --accent-fg:#1d140b; --accent-soft:#34281c;
+  --c1:#f0cf72; --c1bg:#3a2f12; --c1line:#5b4a1b;
+  --c2:#7fdcb7; --c2bg:#12342a; --c2line:#1f5c48;
+  --c3:#a9b7ff; --c3bg:#1f2547; --c3line:#33407f;
+  --c4:#f3a9c9; --c4bg:#40182d; --c4line:#6d2c4f;
+  --danger:#ff8a80; --ok:#7fdcb7; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 110px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:1.5rem;line-height:1.3;text-wrap:balance}
+h2{margin:0;font-size:1.1rem;line-height:1.35;text-wrap:balance}
+.sub{color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem}
+button.pill{cursor:pointer}
+button{font-family:inherit}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:10px 18px;font-size:.95rem;font-weight:500;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn:focus-visible,.pill:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible,.link:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+.status{font-size:.82rem;color:var(--muted)}
+.field{width:100%;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:18px;padding:12px 16px;font:inherit;font-size:1rem}
+select.field.auto{width:auto;padding:10px 14px;border-radius:16px}
+textarea.field{border-radius:16px;resize:vertical;min-height:84px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 16px;font-size:.92rem;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.panel{display:flex;flex-direction:column;gap:16px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.list{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.item{padding:14px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
 .item:first-child{border-top:0}
-.item .l{min-width:0;flex:1}
-.item .k{font-size:.75rem;color:var(--mute)}
-.item .v{font-weight:600;overflow-wrap:anywhere}
-.chip{font-size:.72rem;border:1px solid var(--bd);border-radius:20px;padding:2px 10px;color:var(--mute);white-space:nowrap}
-.chip.ok{color:var(--ok);border-color:var(--ok)}.chip.err{color:var(--err);border-color:var(--err)}.chip.wip{color:var(--ac);border-color:var(--ac)}
-label{display:block;font-size:.82rem;color:var(--mute);margin:12px 0 4px}
-input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
-textarea{resize:vertical;min-height:110px}
-input[type=checkbox]{width:auto}
-button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 13px;cursor:pointer}
-button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
-button.sm{padding:3px 10px;font-size:.8rem}
-button.danger{color:var(--err)}
-button:disabled{opacity:.45}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{flex:1;border:0;border-radius:0;background:none;padding:10px 2px 8px;font-size:.75rem;color:var(--mute)}
-nav button b{display:block;font-size:1.25rem;font-weight:400}
-nav button.on{color:var(--ac);font-weight:700}
-.view{display:none}.view.on{display:block}
-#stat{display:none;position:fixed;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:7;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;box-shadow:0 4px 18px #0003}
-#stat.on{display:flex;gap:10px;align-items:center}
-#stat .t{flex:1;font-size:.85rem}
-.bar{height:5px;background:var(--bd);border-radius:5px;overflow:hidden;margin-top:5px}
-.bar>div{height:100%;width:0;background:var(--ac);transition:width .3s}
-.back{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:820px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
-.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.ch{border-top:1px solid var(--bd);padding:12px 0}
-.ch:first-child{border-top:0}
-.ch .m{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--mute);gap:8px}
-.ch .src{color:var(--mute);font-size:.88rem;white-space:pre-wrap;margin-top:6px;border-left:3px solid var(--bd);padding-left:8px}
-.ch .th{white-space:pre-wrap;margin-top:6px;font-size:1.04rem;line-height:1.9}
-.ch.err .th{color:var(--err)}.ch.wait .th{color:var(--mute)}
-.cand{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid var(--bd)}
-.empty{padding:26px 14px;text-align:center;color:var(--mute)}
-a{color:var(--ac)}
+.term{min-width:0;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+.zh{font-family:var(--zh);font-weight:700;font-size:1.15rem}
+.eq{color:var(--muted)}
+.th{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
+.tag{font-size:.8rem;border:1px solid;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.tag.t0{color:var(--c1);background:var(--c1bg);border-color:var(--c1line)}
+.tag.t1{color:var(--c2);background:var(--c2bg);border-color:var(--c2line)}
+.tag.t2{color:var(--c3);background:var(--c3bg);border-color:var(--c3line)}
+.tag.t3{color:var(--c4);background:var(--c4bg);border-color:var(--c4line)}
+.note{grid-column:1/-1;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.acts{grid-column:1/-1;display:flex;gap:16px}
+.link{background:none;border:0;padding:4px 0;color:var(--accent);font-size:.88rem;cursor:pointer;font-weight:500}
+.link.danger{color:var(--danger)}
+.empty{padding:28px 18px;text-align:center;color:var(--muted)}
+.res{display:flex;flex-direction:column}
+.res .item{padding:12px 4px}
+.count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.sugg{grid-column:1/-1;font-size:.88rem;color:var(--ok);overflow-wrap:anywhere}
+.sect{font-size:.85rem;font-weight:700;color:var(--muted);margin-top:6px}
+.prompt{min-height:240px;max-height:340px;font-size:.95rem;line-height:1.6}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);
+  padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
+.nav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tab{border:0;background:none;color:var(--muted);border-radius:20px;padding:12px 6px;font-size:.95rem;font-weight:500;cursor:pointer;line-height:1.3}
+.tab[aria-current="page"]{background:var(--accent-soft);color:var(--fg);font-weight:700}
+.sheet-bg{position:fixed;inset:0;background:rgba(20,14,8,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.sheet{width:100%;max-width:560px;max-height:92%;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+.sheet label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:4px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:30;max-width:92%}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 </style>
-</head>
-<body>
-<header>
-  <select id="storySel"></select>
-  <button id="newStory" title="เรื่องใหม่">＋</button>
-</header>
-<main>
-  <section id="v-chapters" class="view on"></section>
-  <section id="v-reader" class="view"></section>
-  <section id="v-gloss" class="view"></section>
-  <section id="v-check" class="view"></section>
-  <section id="v-settings" class="view"></section>
-</main>
-<div id="stat"><div class="t"><span id="statTxt"></span><div class="bar"><div id="prog"></div></div></div><button class="sm" id="stopBtn">หยุด</button></div>
-<nav id="nav">
-  <button data-v="chapters"><b>📚</b>ตอน</button>
-  <button data-v="gloss"><b>📖</b>คลังศัพท์</button>
-  <button data-v="check"><b>✅</b>ตรวจงาน</button>
-  <button data-v="settings"><b>⚙️</b>ตั้งค่า</button>
-</nav>
+
+<div class="wrap">
+  <div class="row" style="gap:10px 12px">
+    <h1>คลังศัพท์นิยายจีน</h1>
+    <button class="pill" id="chapterBtn" type="button" title="แก้ไขบทที่อัปเดตล่าสุด">อัปเดตถึงบทที่ –</button>
+  </div>
+  <div class="sub"><span id="count">0 คำ</span></div>
+  <div class="status" id="status" role="status">กำลังโหลด…</div>
+  <div class="row">
+    <button class="btn" id="exportBtn" type="button">Export</button>
+    <button class="btn" id="importBtn" type="button">Import</button>
+    <button class="btn primary" id="addBtn" type="button">+ เพิ่มคำ</button>
+  </div>
+
+  <section class="panel" id="p-vocab">
+    <select class="field" id="catSelect" aria-label="หมวดหมู่"></select>
+    <input class="field" id="search" type="search" placeholder="ค้นหาคำจีน คำแปล หรือหมายเหตุ..." autocomplete="off">
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section class="panel" id="p-extract" hidden>
+    <div class="card">
+      <h2>สกัดคำศัพท์จากต้นฉบับภาษาจีน</h2>
+      <div><select class="field auto" id="minCount" aria-label="จำนวนครั้งขั้นต่ำ">
+        <option value="1">พบ 1 ครั้งขึ้นไป</option><option value="2" selected>พบ 2 ครั้งขึ้นไป</option>
+        <option value="3">พบ 3 ครั้งขึ้นไป</option><option value="5">พบ 5 ครั้งขึ้นไป</option></select></div>
+      <textarea class="field" id="srcText" style="min-height:220px" placeholder="วางเนื้อหานิยายภาษาจีนตอนใหม่ที่นี่ เพื่อสกัดคำศัพท์..." lang="zh"></textarea>
+      <div class="row between">
+        <span class="status" id="exStatus">พร้อมสกัดคำศัพท์ใหม่</span>
+        <button class="btn primary" id="exBtn" type="button">สกัดคำใหม่</button>
+      </div>
+    </div>
+    <div class="card" id="exOut"><span class="status">วางข้อความภาษาจีนแล้วกด “สกัดคำใหม่” เพื่อค้นหาคำที่ยังไม่มีในคลัง</span></div>
+  </section>
+
+  <section class="panel" id="p-prompt" hidden>
+    <div class="card">
+      <h2>พร้อมท์สำหรับนำไปใช้ในแชทใหม่</h2>
+      <div class="row">
+        <button class="btn" id="refreshBtn" type="button">รีเฟรช</button>
+        <button class="btn primary" id="copyPromptBtn" type="button">คัดลอกพร้อมท์</button>
+        <button class="btn" id="rulesBtn" type="button">แก้กติกา</button>
+      </div>
+      <textarea class="field prompt" id="promptBox" aria-label="พร้อมท์"></textarea>
+      <span class="status">พร้อมท์อัปเดตเองทุกครั้งที่คลังศัพท์เปลี่ยน ถ้าแก้ข้อความเองแล้วกด “รีเฟรช” จะกลับเป็นฉบับล่าสุด</span>
+    </div>
+    <div class="card">
+      <div class="row between">
+        <h2>ตรวจคำแปลไทยเทียบกับคลัง</h2>
+        <button class="btn primary" id="checkBtn" type="button">ตรวจคำแปล</button>
+      </div>
+      <textarea class="field" id="thText" style="min-height:180px" placeholder="วางบทแปลภาษาไทยที่นี่เพื่อตรวจสอบคำที่ตรงกับคลังและอักษรจีนตกค้าง..."></textarea>
+      <div id="chkOut"></div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav" aria-label="เมนูหลัก"><div class="nav-in">
+  <button class="tab" type="button" data-tab="vocab">คลังศัพท์</button>
+  <button class="tab" type="button" data-tab="extract">สกัดคำ</button>
+  <button class="tab" type="button" data-tab="prompt">พร้อมท์ / ตรวจงาน</button>
+</div></nav>
+<div id="modal"></div>
+<div id="toast" class="toast" hidden></div>
 
 <script>
-//#PURE-START
-const CATS = ['ชื่อตัวละคร','สถานที่/มิติ','องค์กร/สำนัก','เผ่าพันธุ์/สิ่งมีชีวิต','สิ่งของ/โอสถ','ยานพาหนะ/เทคโนโลยี','วิชา/ทักษะ/ระดับ','ระบบ','คำเรียกขาน','อื่นๆ'];
-const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+(function(){
+  var DEFAULT_CATS=['ตัวละครและสิ่งมีชีวิต','สถานที่และขุมกำลัง','ระดับพลัง วิชา และไอเทม'];
+  var STOP='的了是在不我他她你它也就都和着著说說這这那個个沒没有来來去到要可以會会還还又將将把被從从對对為为與与而但如果所什麼么';
+  var state={words:[],chapter:null,cat:'',q:'',confirmId:null,ready:false,tab:'vocab',hidden:{},meta:{}};
+  var store=null,saveLabel='',dlCap=null;
+  var $=function(id){return document.getElementById(id)};
 
-function splitLong(line, max){
-  const parts = line.match(/[^。！？!?…\.]+[。！？!?…\.”」』"']*\s*/g) || [line];
-  const out = []; let cur = '';
-  for (const p of parts){
-    if ((cur + p).length > max && cur){ out.push(cur); cur = ''; }
-    if (p.length > max){ for (let i = 0; i < p.length; i += max) out.push(p.slice(i, i + max)); }
-    else cur += p;
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-function chunkText(text, max){
-  const lines = text.replace(/\r\n?/g, '\n').split('\n');
-  const chunks = []; let cur = '';
-  const push = () => { if (cur.trim()) chunks.push(cur.replace(/\n+$/,'')); cur = ''; };
-  for (const raw of lines){
-    const pieces = raw.length > max ? splitLong(raw, max) : [raw];
-    for (const line of pieces){
-      if ((cur + line).length + 1 > max && cur) push();
-      cur += line + '\n';
+  function el(tag,props,kids){
+    var e=document.createElement(tag);
+    for(var k in (props||{})){
+      if(k==='text')e.textContent=props[k];
+      else if(k==='class')e.className=props[k];
+      else if(k.indexOf('on')===0)e.addEventListener(k.slice(2),props[k]);
+      else e.setAttribute(k,props[k]);
     }
+    (kids||[]).forEach(function(c){if(c)e.appendChild(c)});
+    return e;
   }
-  push();
-  return chunks;
-}
-const HEAD_RE = /^\s*(第\s*[\d一二三四五六七八九十百千零〇两]+\s*[章节節回卷集话話]|chapter\s*\d+|제?\s*\d+\s*화|episode\s*\d+|ep\.?\s*\d+)/i;
-function splitChapters(text){
-  const lines = text.replace(/\r\n?/g, '\n').split('\n');
-  const out = []; let cur = null;
-  for (const ln of lines){
-    if (ln.length < 70 && HEAD_RE.test(ln)){ cur = {title: ln.trim(), text: ''}; out.push(cur); }
-    else if (cur) cur.text += ln + '\n';
-    else { cur = {title: 'ตอนที่ 1', text: ln + '\n'}; out.push(cur); }
+  function now(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function toast(msg){var t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true},2200)}
+  function setStatus(msg){$('status').textContent=msg}
+  function markSaved(){setStatus('บันทึกอัตโนมัติ ('+now()+') • '+saveLabel)}
+  function uid(){return 'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+  function copyText(text,ta){
+    var done=function(){toast('คัดลอกแล้ว')};
+    function fallback(){try{if(ta){ta.focus();ta.select()}document.execCommand('copy');done()}catch(e){toast('คัดลอกไม่ได้ ลองเลือกข้อความแล้วคัดลอกเอง')}}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback)}else fallback();
   }
-  return out.filter(c => c.text.trim());
-}
-const _vc = new WeakMap();
-function variants(e){
-  let v = _vc.get(e);
-  if (!v || v.k !== e.s){ v = {k: e.s, a: e.s.split('/').map(x => x.trim().toLowerCase()).filter(Boolean)}; _vc.set(e, v); }
-  return v.a;
-}
-function matchTerms(text, gloss){
-  const low = text.toLowerCase();
-  return gloss.filter(e => variants(e).some(x => low.includes(x)));
-}
-const thVariants = e => e.t.split('/').map(x => x.trim()).filter(Boolean);
-function parseJSONArray(txt){
-  let t = String(txt).replace(/```(?:json)?/gi, '');
-  const a = t.indexOf('['), b = t.lastIndexOf(']');
-  if (a >= 0 && b > a){ try { const r = JSON.parse(t.slice(a, b + 1)); if (Array.isArray(r)) return r; } catch(e){} }
-  const out = [], re = /\{[^{}]*\}/g; let m;
-  while ((m = re.exec(t))){ try { out.push(JSON.parse(m[0])); } catch(e){} }
-  return out;
-}
-function parseGlossLines(text){
-  const out = [];
-  for (const raw of text.split('\n')){
-    const ln = raw.trim(); if (!ln || ln.startsWith('#')) continue;
-    const m = ln.match(/^(.+?)\s*(?:=>|=|＝|→|->|\t|,|，|:|：)\s*(.+)$/);
-    if (m && m[1].trim() && m[2].trim()) out.push({s: m[1].trim(), t: m[2].trim()});
-  }
-  return out;
-}
-//#PURE-END
 
-// ---------- style options ----------
-const STYLE = {
-  tone: {label:'โทนภาษา', opts:[
-    ['semi','กึ่งโบราณกึ่งสมัยใหม่','Use a semi-archaic, semi-modern Thai literary register: keep a period/wuxia flavor where it fits but avoid heavy archaic wording.'],
-    ['archaic','โบราณ (แบบนิยายจีนกำลังภายในแปลไทย)','Use archaic Thai in the style of classic Thai-translated Chinese historical and wuxia novels.'],
-    ['modern','สมัยใหม่ เป็นธรรมชาติ','Use modern, natural, conversational Thai.'],
-    ['formal','ทางการ / วรรณกรรม','Use formal literary Thai.']]},
-  pron: {label:'สรรพนาม', opts:[
-    ['auto','เลือกตามตัวละคร','Choose Thai pronouns per character according to status, age and relationship.'],
-    ['old','ข้า / เจ้า / ท่าน','Use old-style pronouns such as ข้า, เจ้า, ท่าน for characters.'],
-    ['modern','ฉัน / ผม / เธอ / คุณ','Use modern pronouns such as ฉัน, ผม, เธอ, คุณ.']]},
-  ending: {label:'คำลงท้าย', opts:[
-    ['thai','ใช้คำลงท้ายไทย','Use natural Thai sentence-final particles (เถอะ, สิ, นะ, ล่ะ, เลย ...) where appropriate.'],
-    ['none','ไม่ใช้ (โทนเรียบ)','Avoid sentence-final particles; keep a restrained, neutral tone.']]},
-  idiom: {label:'สำนวน', opts:[
-    ['thai','หาสำนวนไทยเทียบ','Replace idioms and proverbs with equivalent natural Thai expressions when possible.'],
-    ['literal','แปลตามความหมายตรงๆ','Translate idioms by their plain meaning with brief natural phrasing.'],
-    ['mix','ผสม (ตามความเหมาะสม)','For idioms, use an equivalent Thai expression when a good one exists, otherwise translate the meaning.']]},
-  unit: {label:'หน่วยวัด', opts:[
-    ['metric','แปลงเป็นเมตริก','Convert traditional units (li, zhang, chi, jin, miles, feet, pounds ...) into approximate metric units in natural phrasing.'],
-    ['keep','คงหน่วยเดิม','Keep the original units, written in Thai.']]},
-  quote: {label:'เครื่องหมายวรรคตอน', opts:[
-    ['thai','มาตรฐานไทย','Use curly quotes “ ” for dialogue. Do not end sentences with a full stop (。 or .); separate sentences with a space as in Thai writing. Keep ? ! … only where meaningful.'],
-    ['keep','คงตามต้นฉบับ','Keep the punctuation style of the source.']]},
-  violence: {label:'ความรุนแรง', opts:[
-    ['orig','ตามเนื้อหาเดิม','Translate violent or dark content faithfully without softening or censoring.'],
-    ['soft','ลดทอนเล็กน้อย','Soften graphic violence slightly while keeping the plot intact.']]},
-  fidelity: {label:'ความตรงต่อเนื้อหาเดิม', opts:[
-    ['balanced','สมดุล','Balance fidelity and readability: read smoothly while preserving all meaning.'],
-    ['literal','ตรงตัว','Stay close to the source wording and sentence structure.'],
-    ['free','ลื่นไหลเป็นหลัก','Prioritize smooth natural Thai even if sentences are restructured, without changing the meaning.']]}
-};
-const DEF_STYLE = {tone:'semi', pron:'auto', ending:'thai', idiom:'thai', unit:'metric', quote:'thai', violence:'orig', fidelity:'balanced'};
-// naming rules per glossary category: [key, label, instruction]
-const SOUND = ['sound','ถอดเสียงตามภาษาต้นฉบับ','Transliterate into Thai by the source-language pronunciation (Chinese: Mandarin pronunciation; Korean: Korean pronunciation; English: English pronunciation). Do not translate the meaning.'];
-const MEAN = ['mean','แปลความหมายทั้งหมด','Translate the full meaning into Thai instead of transliterating.'];
-const MEANNICE = ['meannice','แปลความหมายให้สะสวย','Translate the meaning into elegant, natural-sounding Thai.'];
-const MIX = ['mix','แปลบางส่วน ถอดเสียงบางส่วน','Translate meaningful parts and transliterate proper-name parts, whichever reads most naturally in Thai.'];
-const CATRULES = {
-  'ชื่อตัวละคร': [SOUND, MIX, MEAN],
-  'สถานที่/มิติ': [MEAN, SOUND, MIX],
-  'องค์กร/สำนัก': [MEAN, SOUND, MIX],
-  'เผ่าพันธุ์/สิ่งมีชีวิต': [MEANNICE, MEAN, SOUND],
-  'สิ่งของ/โอสถ': [['describe','บรรยายรูปลักษณ์ / คุณสมบัติ','Name the item by describing its appearance or properties in Thai.'], MEANNICE, SOUND],
-  'ยานพาหนะ/เทคโนโลยี': [['tech','ศัพท์เทคโนโลยีไทย','Use established Thai technology and vehicle terms where they exist, otherwise a short descriptive Thai name.'], MEAN, SOUND],
-  'วิชา/ทักษะ/ระดับ': [['wuxia','วรรณศิลป์แนวกำลังภายใน','Name techniques, skills and levels in poetic, wuxia-style Thai.'], MEAN, SOUND],
-  'ระบบ': [['gamer','ศัพท์เกมเมอร์ไทย','Use Thai gamer terminology and loanwords commonly used by Thai gamers for system messages, stats and UI terms.'], MEAN, SOUND],
-  'คำเรียกขาน': [['kin','ใช้คำเรียกไทยตามความสัมพันธ์','Render forms of address with the closest natural Thai equivalent for the relationship and status (e.g. ศิษย์พี่, ท่านลุง).'], SOUND, MEAN],
-  'อื่นๆ': [MIX, MEAN, SOUND]
-};
-const DEF_CAT = Object.fromEntries(Object.keys(CATRULES).map(k => [k, CATRULES[k][0][0]]));
-const catRuleText = s => Object.keys(CATRULES).map(c => {
-  const r = CATRULES[c].find(o => o[0] === (s.catRules || DEF_CAT)[c]) || CATRULES[c][0];
-  return `- ${c}: ${r[2]}`;
-}).join('\n');
-const GENRES = [['','ทั่วไป'],['เซียน/กำลังภายใน/xianxia: ศัพท์ยุทธภพและการบำเพ็ญเพียรให้สม่ำเสมอ','เซียน / กำลังภายใน'],['โรแมนติก/ดราม่า: เน้นอารมณ์และบทสนทนาธรรมชาติ','โรแมนติก / ดราม่า'],['ย้อนยุค/พีเรียด: ภาษาสุภาพ สรรพนามตามฐานะ','ย้อนยุค / พีเรียด'],['สมัยใหม่/เมือง/ออฟฟิศ: ภาษาร่วมสมัย','สมัยใหม่ / ชีวิตประจำวัน'],['ไลท์โนเวล/เกม/ระบบ: ศัพท์เกมและสกิลให้สม่ำเสมอ','ไลท์โนเวล / เกม / ระบบ']];
-const SRCL = {auto:'Chinese, English or Korean (detect automatically)', Chinese:'Chinese', English:'English', Korean:'Korean'};
-const PROV = {
-  gemini:{name:'Google Gemini', model:'gemini-flash-latest', link:'https://aistudio.google.com/apikey'},
-  groq:{name:'Groq', model:'llama-3.3-70b-versatile', link:'https://console.groq.com/keys'},
-  openrouter:{name:'OpenRouter (โมเดล :free)', model:'meta-llama/llama-3.3-70b-instruct:free', link:'https://openrouter.ai/keys'}
-};
+  /* ---------- storage: shared db when available, otherwise this browser ---------- */
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
-// ---------- tiny DOM helpers ----------
-const $ = id => document.getElementById(id);
-function el(tag, a = {}, ...kids){
-  const e = document.createElement(tag);
-  for (const k in a){
-    const v = a[k];
-    if (k === 'class') e.className = v;
-    else if (k === 'style') e.style.cssText = v;
-    else if (k.startsWith('on')) e[k] = v;
-    else if (k === 'value' || k === 'checked' || k === 'disabled') e[k] = v;
-    else e.setAttribute(k, v);
+  function localStore(){
+    var words=lsGet('vocab.words',[]),meta=lsGet('vocab.meta',{});
+    return {
+      label:'เก็บในเบราว์เซอร์นี้',
+      start:function(cb){cb(words.slice(),meta)},
+      put:function(w){var i=words.findIndex(function(x){return x.id===w.id});if(i<0)words.push(w);else words[i]=w;lsSet('vocab.words',words);return Promise.resolve()},
+      del:function(id){words=words.filter(function(x){return x.id!==id});lsSet('vocab.words',words);return Promise.resolve()},
+      setMeta:function(m){meta=Object.assign({},meta,m);lsSet('vocab.meta',meta);return Promise.resolve()}
+    };
   }
-  kids.flat(9).forEach(c => { if (c == null || c === false) return; e.append(c.nodeType ? c : document.createTextNode(c)); });
-  return e;
-}
-function sel(options, value, onchange){
-  const s = el('select', {}, options.map(o => el('option', {value: o[0]}, o[1])));
-  s.value = value; if (onchange) s.onchange = () => onchange(s.value);
-  return s;
-}
-let toastT;
-function toast(msg){ setStat(msg, false); clearTimeout(toastT); toastT = setTimeout(() => { if (!run.on) $('stat').classList.remove('on'); }, 3500); }
-
-// ---------- data ----------
-const KEY = 'novel_translator_v2';
-let DB;
-function newStory(name){ return {id: uid(), name, src:'auto', genre:'', notes:'', style:{...DEF_STYLE}, catRules:{...DEF_CAT}, gloss:[], chapters:[], ignore:{}}; }
-function load(){
-  try { DB = JSON.parse(localStorage.getItem(KEY)); } catch(e){ DB = null; }
-  if (!DB || !DB.stories || !DB.stories.length){
-    DB = {cfg:{provider:'gemini', keys:{}, models:{}, xmodels:{}, maxChars:2500}, cur:null, stories:[]};
-    try {
-      const o = JSON.parse(localStorage.getItem('novel_translator_v1') || 'null');
-      if (o){ DB.cfg.provider = o.provider || 'gemini'; DB.cfg.keys = o.keys || {}; DB.cfg.models = o.models || {}; DB.cfg.maxChars = o.maxChars || 2500; }
-    } catch(e){}
-    const s = newStory('เรื่องของฉัน'); DB.stories.push(s); DB.cur = s.id;
+  function dbStore(db,canWrite){
+    return {
+      label:canWrite?'ซิงก์ทุกอุปกรณ์':'โหมดอ่านอย่างเดียว',
+      readOnly:!canWrite,
+      start:function(cb){
+        var words=[],meta={},gotW=false,timer=setTimeout(function(){if(!gotW)setStatus('ยังเชื่อมต่อที่เก็บข้อมูลไม่ได้ ลองรอสักครู่')},10000);
+        db.collection('words').onSnapshot(function(s){
+          gotW=true;clearTimeout(timer);
+          words=s.docs.map(function(d){var o=Object.assign({},d.data());o.id=d.id;return o});
+          cb(words,meta);
+        },function(e){setStatus('โหลดข้อมูลไม่สำเร็จ ('+(e&&e.code||'error')+')')});
+        db.doc('meta/settings').onSnapshot(function(s){meta=s.exists?s.data():{};cb(words,meta)},function(){});
+      },
+      put:function(w){var o=Object.assign({},w);delete o.id;return db.doc('words/'+w.id).set(o)},
+      del:function(id){return db.doc('words/'+id).delete()},
+      setMeta:function(m){return db.doc('meta/settings').set(Object.assign({},state.meta||{},m))}
+    };
   }
-  if (!DB.stories.find(s => s.id === DB.cur)) DB.cur = DB.stories[0].id;
-  DB.stories.forEach(s => { s.catRules = {...DEF_CAT, ...(s.catRules || {})}; s.ignore = s.ignore || {}; s.style = {...DEF_STYLE, ...(s.style || {})}; });
-}
-let saveT;
-function save(){
-  clearTimeout(saveT);
-  saveT = setTimeout(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(DB)); }
-    catch(e){ toast('พื้นที่จัดเก็บเต็ม บันทึกไม่ได้ ลองสำรองข้อมูลในตั้งค่าแล้วลบตอนเก่า'); }
-  }, 250);
-}
-const S = () => DB.stories.find(s => s.id === DB.cur);
-const C = () => DB.cfg;
-const getCh = id => S().chapters.find(c => c.id === id);
 
-// ---------- AI ----------
-function xfetch(sig, url, opts){
-  const p = fetch(url, opts);
-  if (!sig) return p;
-  return new Promise((res, rej) => {
-    if (sig.aborted) return rej(new DOMException('abort','AbortError'));
-    sig.addEventListener('abort', () => rej(new DOMException('abort','AbortError')));
-    p.then(res, rej);
-  });
-}
-const sleep = (ms, sig) => new Promise((res, rej) => {
-  const t = setTimeout(res, ms);
-  sig && sig.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('abort','AbortError')); });
-});
-function httpErr(res, msg){
-  const e = new Error(`HTTP ${res.status}${msg ? ': ' + msg : ''}`);
-  e.status = res.status; e.retryAfter = +res.headers.get('retry-after') || 0; return e;
-}
-async function callOnce(o, sig){
-  const cfg = C(), key = cfg.keys[cfg.provider];
-  const model = (o.extract ? cfg.xmodels[cfg.provider] : '') || cfg.models[cfg.provider] || PROV[cfg.provider].model;
-  const temp = o.extract ? 0.2 : 0.7;
-  if (cfg.provider === 'gemini'){
-    const cats = ['HARM_CATEGORY_HARASSMENT','HARM_CATEGORY_HATE_SPEECH','HARM_CATEGORY_SEXUALLY_EXPLICIT','HARM_CATEGORY_DANGEROUS_CONTENT'];
-    const gc = {temperature: temp}; if (o.extract) gc.responseMimeType = 'application/json';
-    const res = await xfetch(sig, `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':key},
-      body: JSON.stringify({systemInstruction:{parts:[{text:o.system}]}, contents:[{role:'user',parts:[{text:o.user}]}], generationConfig:gc, safetySettings:cats.map(c => ({category:c, threshold:'BLOCK_NONE'}))})
+  /* ---------- data helpers ---------- */
+  var DEFAULT_RULES=['แปลภาษาไทยสละสลวย คงอารมณ์นิยายจีนแฟนตาซี/กำลังภายใน','ชื่อตัวละคร/สิ่งมีชีวิตเฉพาะ: ทับศัพท์ภาษาจีนทั้งหมด'];
+  function getRules(){var r=state.meta&&state.meta.rules;return Array.isArray(r)&&r.length?r:DEFAULT_RULES}
+  function allCats(){
+    var s=DEFAULT_CATS.slice();
+    state.words.forEach(function(w){if(w.cat&&s.indexOf(w.cat)<0)s.push(w.cat)});
+    return s;
+  }
+  function sortedWords(){return state.words.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)})}
+  function filtered(){
+    var q=state.q.trim().toLowerCase();
+    return sortedWords().filter(function(w){
+      if(state.cat&&w.cat!==state.cat)return false;
+      if(!q)return true;
+      return [w.zh,w.th,w.note].some(function(x){return (x||'').toLowerCase().indexOf(q)>=0});
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw httpErr(res, data?.error?.message);
-    if (data.promptFeedback?.blockReason) throw new Error('ถูกบล็อกโดยตัวกรอง: ' + data.promptFeedback.blockReason);
-    const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('');
-    if (!text) throw new Error('AI ไม่ส่งข้อความกลับมา (' + (data.candidates?.[0]?.finishReason || 'ไม่ทราบสาเหตุ') + ')');
-    return text;
   }
-  const base = cfg.provider === 'groq' ? 'https://api.groq.com/openai/v1' : 'https://openrouter.ai/api/v1';
-  const res = await xfetch(sig, base + '/chat/completions', {
-    method:'POST', headers:{'Content-Type':'application/json','Authorization':'Bearer ' + key},
-    body: JSON.stringify({model, temperature:temp, messages:[{role:'system',content:o.system},{role:'user',content:o.user}]})
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw httpErr(res, data?.error?.message || data?.error?.metadata?.raw);
-  const text = data.choices?.[0]?.message?.content;
-  if (!text) throw new Error('AI ไม่ส่งข้อความกลับมา');
-  return text.replace(/<think>[\s\S]*?<\/think>/g, '');
-}
-async function callAI(o, sig){
-  let last;
-  for (let a = 1; a <= 4; a++){
-    try { return await callOnce(o, sig); }
-    catch(e){
-      if (e.name === 'AbortError') throw e;
-      last = e;
-      if (e.status === 429 || e.status >= 500){
-        const w = Math.max(e.retryAfter, 8 * a);
-        for (let s = w; s > 0; s--){ setStat(`ติดลิมิตหรือเซิร์ฟเวอร์ไม่ว่าง รอ ${s} วินาที (ครั้งที่ ${a}/4)`, true); await sleep(1000, sig); }
-      } else if (e instanceof TypeError){
-        e.message = 'เชื่อมต่อไม่ได้ (' + e.message + ') ถ้าเปิดในตัวดูไฟล์ของแอป ลองเปิดผ่านเบราว์เซอร์ปกติ';
-        throw e;
-      } else break;
-    }
-  }
-  throw last;
-}
-const fatal = e => [400,401,403,404].includes(e.status);
 
-// ---------- prompts ----------
-function sysPrompt(s){
-  const rules = Object.keys(STYLE).map(k => (STYLE[k].opts.find(o => o[0] === s.style[k]) || [])[2]).filter(Boolean);
-  let p = `You are a professional literary translator who translates web novels from ${SRCL[s.src] || SRCL.auto} into Thai.
-Core rules:
-- Translate faithfully but make the Thai read like a natural, polished published novel.
-- Preserve paragraph structure, line breaks, dialogue formatting and scene separators.
-- Always use the translations given in <glossary> exactly as written. For names and terms not in the glossary, follow the naming rules below and keep the spelling identical every time.
-Naming rules by category:
-${catRuleText(s)}
-- Do not summarize, add commentary, notes or explanations. Output ONLY the Thai translation of the passage inside <text> tags, without the tags.
-Style settings:
-${rules.map(r => '- ' + r).join('\n')}`;
-  if (s.genre) p += `\nGenre/context: ${s.genre}`;
-  if (s.notes.trim()) p += `\nExtra instructions from the user: ${s.notes.trim()}`;
-  return p;
-}
-function userPrompt(s, ch, i){
-  const m = matchTerms(ch.chunks[i], s.gloss).slice(0, 300);
-  let u = '';
-  if (m.length) u += `<glossary>\n${m.map(e => `${e.s} = ${e.t}`).join('\n')}\n</glossary>\n\n`;
-  if (i > 0 && ch.out[i-1]) u += `<previous_translation_for_continuity_only>\n${ch.out[i-1].slice(-400)}\n</previous_translation_for_continuity_only>\n\n`;
-  return u + `<text>\n${ch.chunks[i]}\n</text>`;
-}
-const clean = t => t.replace(/^\s*```\w*\s*/,'').replace(/\s*```\s*$/,'').replace(/^\s*<text>\s*/i,'').replace(/\s*<\/text>\s*$/i,'').trim();
-
-// ---------- run engine ----------
-const run = {on:false, ctrl:null};
-function setStat(msg, keep, pct){
-  $('statTxt').textContent = msg; $('stat').classList.add('on');
-  if (pct != null) $('prog').style.width = pct + '%';
-}
-function endRun(msg){ run.on = false; run.ctrl = null; setStat(msg, false, 100); setTimeout(() => { if (!run.on) $('stat').classList.remove('on'); }, 5000); rerender(); }
-function needKey(){
-  if (C().keys[C().provider]) return true;
-  toast('ใส่ API key ในหน้าตั้งค่าก่อน'); show('settings'); return false;
-}
-async function doTranslate(jobs){
-  if (run.on) return;
-  if (!needKey()) return;
-  const s = S();
-  jobs = jobs.filter(j => j.idxs.length);
-  const total = jobs.reduce((n, j) => n + j.idxs.length, 0);
-  if (!total){ toast('ไม่มีท่อนที่ต้องแปล'); return; }
-  run.on = true; run.ctrl = new AbortController(); rerender();
-  let done = 0, failed = 0, halt = false;
-  const sys = sysPrompt(s);
-  try {
-    outer: for (const j of jobs){
-      const ch = s.chapters.find(c => c.id === j.chId); if (!ch) continue;
-      for (const i of j.idxs){
-        setStat(`แปล “${ch.title}” ท่อน ${i+1}/${ch.chunks.length} (${done+1}/${total})`, true, done / total * 100);
-        try {
-          ch.out[i] = clean(await callAI({system: sys, user: userPrompt(s, ch, i)}, run.ctrl.signal));
-          ch.err[i] = ''; ch.t[i] = Date.now();
-        } catch(e){
-          if (e.name === 'AbortError') throw e;
-          ch.err[i] = e.message; failed++;
-          if (fatal(e)){ halt = true; save(); rerender(); break outer; }
-        }
-        done++; save(); rerender();
-      }
-    }
-    if (halt) endRun('หยุดเพราะ key/โมเดลมีปัญหา ดูข้อความผิดพลาดในตอน');
-    else endRun(failed ? `เสร็จ มี ${failed} ท่อนผิดพลาด กดแปลอีกครั้งเพื่อทำต่อ` : 'แปลเสร็จแล้ว ✓');
-  } catch(e){ endRun('หยุดแล้ว กดแปลเพื่อทำต่อจากท่อนที่ค้าง'); }
-}
-const pendingIdx = ch => ch.chunks.map((_, i) => i).filter(i => !ch.out[i]);
-function newChapter(title, text){
-  const chunks = chunkText(text, C().maxChars);
-  return {id: uid(), title: title || 'ไม่มีชื่อ', chunks, out: chunks.map(() => ''), err: chunks.map(() => ''), t: chunks.map(() => 0)};
-}
-
-// ---------- sheet ----------
-let sheetClose = null;
-function closeSheet(){ document.querySelectorAll('.back').forEach(b => b.remove()); if (sheetClose){ const f = sheetClose; sheetClose = null; f(); } }
-function sheet(title, content, actions = [], onClose){
-  closeSheet(); sheetClose = onClose || null;
-  const back = el('div', {class:'back', onclick: e => { if (e.target === back) closeSheet(); }},
-    el('div', {class:'sheet'},
-      el('div', {class:'sh-h'}, el('b', {}, title), el('button', {class:'sm', onclick: closeSheet}, '✕')),
-      content,
-      el('div', {class:'btns'}, actions.map(a => el('button', {class: a.cls || '', onclick: a.onclick}, a.label)))));
-  document.body.append(back); return back;
-}
-function download(name, text){
-  const a = el('a', {href: URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'})), download: name});
-  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-}
-
-// ---------- views ----------
-let view = 'chapters', curCh = null, showSrc = false;
-function show(v){
-  view = v;
-  document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
-  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === (v === 'reader' ? 'chapters' : v)));
-  rerender(); window.scrollTo(0, 0);
-}
-function rerender(){
-  renderStories();
-  ({chapters: renderChapters, reader: renderReader, gloss: renderGloss, check: renderCheck, settings: renderSettings})[view]();
-}
-function renderStories(){
-  const s = $('storySel'); s.innerHTML = '';
-  DB.stories.forEach(x => s.append(el('option', {value: x.id}, x.name)));
-  s.value = DB.cur;
-}
-$('storySel').onchange = e => { DB.cur = e.target.value; save(); curCh = null; show(view === 'reader' ? 'chapters' : view); };
-$('newStory').onclick = () => {
-  const n = prompt('ชื่อเรื่องใหม่'); if (!n || !n.trim()) return;
-  const s = newStory(n.trim()); DB.stories.push(s); DB.cur = s.id; save(); show('settings');
-};
-$('stopBtn').onclick = () => { if (run.ctrl) run.ctrl.abort(); $('stat').classList.remove('on'); };
-document.querySelectorAll('#nav button').forEach(b => b.onclick = () => show(b.dataset.v));
-
-// --- chapters list
-function chStatus(ch){
-  const d = ch.out.filter(Boolean).length, e = ch.err.filter(Boolean).length;
-  if (d === ch.chunks.length) return ['แปลแล้ว','ok'];
-  if (e) return [`ผิดพลาด ${e}`,'err'];
-  if (d) return [`${d}/${ch.chunks.length}`,'wip'];
-  return ['ยังไม่แปล',''];
-}
-function renderChapters(){
-  const s = S(), v = $('v-chapters'); v.innerHTML = '';
-  const fileIn = el('input', {type:'file', accept:'.txt,text/plain', multiple:true, style:'display:none', onchange: onFiles});
-  const pend = s.chapters.filter(c => pendingIdx(c).length);
-  v.append(
-    el('div', {class:'top'}, el('div', {}, el('h2', {}, s.name), el('div', {class:'sub'}, `${s.chapters.length} ตอน · คลังศัพท์ ${s.gloss.length} คำ`))),
-    el('div', {class:'btns'},
-      el('button', {class:'pri', onclick: () => addChapterSheet()}, '＋ เพิ่มตอน'),
-      el('button', {onclick: () => fileIn.click()}, '📄 อัปโหลด .txt'),
-      fileIn,
-      el('button', {disabled: run.on || !pend.length, onclick: () => doTranslate(pend.map(c => ({chId: c.id, idxs: pendingIdx(c)})))}, `▶ แปลที่ค้างทั้งหมด (${pend.length})`)),
-    s.chapters.length ? el('div', {class:'card'}, s.chapters.map((ch, n) => {
-      const [lab, cls] = chStatus(ch);
-      return el('div', {class:'item', onclick: () => { curCh = ch.id; show('reader'); }},
-        el('div', {class:'l'}, el('div', {class:'k'}, `ตอนที่ ${n+1}`), el('div', {class:'v'}, ch.title)),
-        el('span', {class:'chip ' + cls}, lab));
-    })) : el('div', {class:'card empty'}, 'ยังไม่มีตอน กด “เพิ่มตอน” เพื่อวางข้อความ หรืออัปโหลดไฟล์ .txt'));
-}
-function addChapterSheet(prefill = '', title = ''){
-  const t = el('input', {placeholder:'ชื่อตอน (ไม่ใส่ก็ได้)', value: title});
-  const ta = el('textarea', {style:'min-height:220px', placeholder:'วางข้อความต้นฉบับ'}); ta.value = prefill;
-  const sp = el('input', {type:'checkbox'});
-  sheet('เพิ่มตอน', el('div', {},
-    el('label', {}, 'ชื่อตอน'), t, el('label', {}, 'ข้อความต้นฉบับ'), ta,
-    el('label', {style:'display:flex;gap:8px;align-items:center'}, sp, 'มีหลายตอนในข้อความนี้ ให้แยกตามหัวข้อ (第X章 / Chapter N / X화)')),
-  [{label:'เพิ่ม', cls:'pri', onclick: () => {
-    const text = ta.value; if (!text.trim()){ toast('ยังไม่มีข้อความ'); return; }
-    const s = S(); let list;
-    if (sp.checked){ list = splitChapters(text); if (!list.length) list = [{title: t.value, text}]; }
-    else list = [{title: t.value.trim() || 'ตอนที่ ' + (s.chapters.length + 1), text}];
-    list.forEach(c => s.chapters.push(newChapter(c.title, c.text)));
-    save(); closeSheet(); toast(`เพิ่ม ${list.length} ตอนแล้ว`); rerender();
-  }}]);
-}
-async function onFiles(e){
-  const files = [...e.target.files]; e.target.value = '';
-  if (!files.length) return;
-  const texts = await Promise.all(files.map(f => f.text()));
-  const name = f => f.name.replace(/\.[^.]+$/, '');
-  if (files.length === 1) return addChapterSheet(texts[0], name(files[0]));
-  const s = S();
-  files.map((f, i) => ({f, t: texts[i]})).sort((a, b) => a.f.name.localeCompare(b.f.name, undefined, {numeric:true}))
-    .forEach(x => { if (x.t.trim()) s.chapters.push(newChapter(name(x.f), x.t)); });
-  save(); toast(`เพิ่ม ${files.length} ตอนแล้ว`); rerender();
-}
-
-// --- reader
-function renderReader(){
-  const s = S(), ch = getCh(curCh), v = $('v-reader'); v.innerHTML = '';
-  if (!ch){ show('chapters'); return; }
-  const [lab] = chStatus(ch), pend = pendingIdx(ch);
-  const full = () => ch.out.map(x => x || '').filter(Boolean).join('\n\n');
-  v.append(
-    el('div', {class:'top'}, el('div', {}, el('button', {class:'sm', onclick: () => show('chapters')}, '← กลับ'), el('h2', {style:'margin-top:10px'}, ch.title), el('div', {class:'sub'}, `${ch.chunks.length} ท่อน · ${lab}`))),
-    el('div', {class:'btns'},
-      el('button', {class:'pri', disabled: run.on || !pend.length, onclick: () => doTranslate([{chId: ch.id, idxs: pend}])}, pend.length === ch.chunks.length ? '▶ แปล' : `▶ แปลต่อ (${pend.length})`),
-      el('button', {onclick: async () => { try { await navigator.clipboard.writeText(full()); toast('คัดลอกแล้ว ✓'); } catch(e){ toast('คัดลอกไม่สำเร็จ'); } }}, 'คัดลอก'),
-      el('button', {onclick: () => download(ch.title.replace(/[^\p{L}\p{N} _.-]/gu, '') + '-th.txt', full())}, 'ดาวน์โหลด'),
-      el('button', {onclick: () => extractSheet(ch.id)}, 'สกัดคำจากตอนนี้'),
-      el('button', {disabled: run.on, onclick: () => { if (confirm('แปลตอนนี้ใหม่ทั้งหมด?')) doTranslate([{chId: ch.id, idxs: ch.chunks.map((_, i) => i)}]); }}, 'แปลใหม่ทั้งตอน'),
-      el('button', {class:'danger', disabled: run.on, onclick: () => { if (confirm('ลบตอนนี้?')){ s.chapters = s.chapters.filter(c => c.id !== ch.id); save(); show('chapters'); } }}, 'ลบ')),
-    el('label', {style:'display:flex;gap:8px;align-items:center;margin:0 0 6px'}, el('input', {type:'checkbox', checked: showSrc, onchange: e => { showSrc = e.target.checked; renderReader(); }}), 'แสดงต้นฉบับคู่กัน'),
-    el('div', {class:'card', style:'padding:4px 14px'}, ch.chunks.map((c, i) => {
-      const o = ch.out[i], er = ch.err[i];
-      return el('div', {class:'ch' + (er ? ' err' : o ? '' : ' wait')},
-        el('div', {class:'m'}, el('span', {}, `ท่อน ${i+1}/${ch.chunks.length}`),
-          el('span', {}, o ? el('button', {class:'sm', onclick: () => editOut(ch, i)}, 'แก้ไข') : null, ' ',
-            (o || er) ? el('button', {class:'sm', disabled: run.on, onclick: () => doTranslate([{chId: ch.id, idxs: [i]}])}, o ? 'แปลใหม่' : 'ลองใหม่') : null)),
-        showSrc ? el('div', {class:'src'}, c) : null,
-        el('div', {class:'th'}, er ? '⚠ ' + er : (o || 'รอแปล…')));
-    })));
-}
-function editOut(ch, i){
-  const ta = el('textarea', {style:'min-height:260px'}); ta.value = ch.out[i];
-  sheet(`แก้คำแปล ท่อน ${i+1}`, ta, [{label:'บันทึก', cls:'pri', onclick: () => { ch.out[i] = ta.value.trim(); ch.t[i] = Date.now(); save(); closeSheet(); rerender(); }}]);
-}
-
-// --- glossary
-let gq = '', gcat = '', gshow = 100;
-function renderGloss(){
-  const s = S(), v = $('v-gloss'); v.innerHTML = '';
-  const counts = {}; s.gloss.forEach(e => counts[e.c] = (counts[e.c] || 0) + 1);
-  v.append(
-    el('div', {class:'top'}, el('div', {}, el('h2', {}, 'คลังศัพท์'), el('div', {class:'sub'}, `${s.gloss.length} คำ · ใช้กับทุกตอนของเรื่องนี้ ระบบส่งเฉพาะคำที่ปรากฏในแต่ละท่อน`))),
-    el('div', {class:'btns'},
-      el('button', {class:'pri', onclick: () => termSheet()}, '＋ เพิ่มคำ'),
-      el('button', {onclick: () => extractSheet()}, '✨ สกัดคำด้วย AI'),
-      el('button', {onclick: importSheet}, 'นำเข้า'),
-      el('button', {onclick: () => download(s.name + '-glossary.txt', s.gloss.map(e => `${e.s} = ${e.t}`).join('\n'))}, 'ส่งออก')),
-    el('div', {class:'row'},
-      sel([['', `ทุกหมวด (${s.gloss.length})`], ...CATS.map(c => [c, `${c} (${counts[c] || 0})`])], gcat, x => { gcat = x; gshow = 100; renderGlossList(); }),
-      el('input', {placeholder:'ค้นหาคำ', value: gq, oninput: e => { gq = e.target.value; gshow = 100; renderGlossList(); }})),
-    el('div', {id:'glist', style:'margin-top:12px'}));
-  renderGlossList();
-}
-function renderGlossList(){
-  const s = S(), box = $('glist'); if (!box) return; box.innerHTML = '';
-  const q = gq.trim().toLowerCase();
-  const list = s.gloss.filter(e => (!gcat || e.c === gcat) && (!q || e.s.toLowerCase().includes(q) || e.t.toLowerCase().includes(q)))
-    .sort((a, b) => (b.u || 0) - (a.u || 0));
-  if (!list.length){ box.append(el('div', {class:'card empty'}, s.gloss.length ? 'ไม่พบคำที่ค้นหา' : 'ยังไม่มีคำ กด “สกัดคำด้วย AI” เพื่อให้ AI ดึงชื่อและศัพท์จากเนื้อเรื่อง')); return; }
-  box.append(el('div', {class:'card'}, list.slice(0, gshow).map(e =>
-    el('div', {class:'item', onclick: () => termSheet(e)},
-      el('div', {class:'l'}, el('div', {class:'v'}, e.s), el('div', {class:'k', style:'font-size:.95rem;color:var(--tx)'}, '→ ' + e.t)),
-      el('span', {class:'chip'}, e.c)))));
-  if (list.length > gshow) box.append(el('div', {class:'btns'}, el('button', {onclick: () => { gshow += 200; renderGlossList(); }}, `แสดงเพิ่ม (เหลือ ${list.length - gshow})`)));
-}
-function termSheet(e){
-  const s = S(), isNew = !e;
-  const a = el('input', {value: e ? e.s : '', placeholder:'ต้นฉบับ เช่น 林风 (ใช้ / คั่นหลายรูปแบบ)'});
-  const b = el('input', {value: e ? e.t : '', placeholder:'คำแปลภาษาไทย'});
-  const c = sel(CATS.map(x => [x, x]), e ? e.c : 'ชื่อตัวละคร');
-  sheet(isNew ? 'เพิ่มคำ' : 'แก้ไขคำ', el('div', {}, el('label', {}, 'ต้นฉบับ'), a, el('label', {}, 'คำแปล'), b, el('label', {}, 'หมวด'), c),
-    [{label:'บันทึก', cls:'pri', onclick: () => {
-      const sv = a.value.trim(), tv = b.value.trim(); if (!sv || !tv){ toast('กรอกให้ครบ'); return; }
-      if (isNew){
-        const ex = s.gloss.find(x => x.s === sv);
-        if (ex){ ex.t = tv; ex.c = c.value; ex.u = Date.now(); } else s.gloss.push({id: uid(), s: sv, t: tv, c: c.value, u: Date.now()});
-      } else if (e.s !== sv || e.t !== tv || e.c !== c.value){ e.s = sv; e.t = tv; e.c = c.value; e.u = Date.now(); }
-      save(); closeSheet(); rerender();
-    }}, ...(isNew ? [] : [{label:'ลบ', cls:'danger', onclick: () => { s.gloss = s.gloss.filter(x => x !== e); save(); closeSheet(); rerender(); }}])]);
-}
-function importSheet(){
-  const ta = el('textarea', {style:'min-height:200px', placeholder:'บรรทัดละคำ เช่น\n林风 = หลินเฟิง\nSeo-jun = ซอจุน'});
-  const cat = sel(CATS.map(x => [x, x]), 'อื่นๆ');
-  const f = el('input', {type:'file', accept:'.txt,.csv,text/plain', onchange: async e => { if (e.target.files[0]) ta.value = await e.target.files[0].text(); }});
-  sheet('นำเข้าคำศัพท์', el('div', {}, el('label', {}, 'รูปแบบ: ต้นฉบับ = คำแปล (หรือคั่นด้วย , / Tab / →)'), ta, el('label', {}, 'หรืออัปโหลดไฟล์'), f, el('label', {}, 'หมวดสำหรับคำที่นำเข้า'), cat),
-    [{label:'นำเข้า', cls:'pri', onclick: () => {
-      const s = S(), items = parseGlossLines(ta.value); let add = 0, upd = 0;
-      for (const it of items){
-        const ex = s.gloss.find(x => x.s === it.s);
-        if (ex){ if (ex.t !== it.t){ ex.t = it.t; ex.u = Date.now(); upd++; } } else { s.gloss.push({id: uid(), s: it.s, t: it.t, c: cat.value, u: Date.now()}); add++; }
-      }
-      save(); closeSheet(); toast(`เพิ่ม ${add} แก้ ${upd} คำ`); rerender();
-    }}]);
-}
-
-// --- AI glossary extraction
-function extractSheet(chId){
-  if (!needKey()) return;
-  const s = S();
-  if (!s.chapters.length){ toast('ยังไม่มีตอนให้สกัดคำ'); return; }
-  const src = sel([['__all','ทุกตอน'], ...s.chapters.map((c, i) => [c.id, `${i+1}. ${c.title}`])], chId || '__all');
-  const list = el('div'), info = el('div', {class:'sub'}, 'AI จะอ่านต้นฉบับแล้วเสนอชื่อและศัพท์ที่ยังไม่อยู่ในคลัง ให้คุณตรวจแก้ก่อนเพิ่ม');
-  let cands = [], ctrl = null;
-  const draw = () => {
-    list.innerHTML = '';
-    cands.forEach(c => list.append(el('div', {class:'cand'},
-      el('input', {type:'checkbox', checked: c.on, onchange: e => c.on = e.target.checked}),
-      el('div', {}, el('b', {}, c.s), el('div', {style:'display:flex;gap:6px;margin-top:4px'}, el('input', {value: c.t, oninput: e => c.t = e.target.value}), sel(CATS.map(x => [x, x]), c.c, x => c.c = x))))));
-  };
-  const go = el('button', {class:'pri', onclick: async () => {
-    if (ctrl) return; ctrl = new AbortController();
-    go.disabled = true;
-    const chs = src.value === '__all' ? s.chapters : [getCh(src.value)];
-    const texts = chs.flatMap(c => chunkText(c.chunks.join('\n'), 5000));
-    const seen = new Set(cands.map(c => c.s.toLowerCase()));
-    try {
-      for (let i = 0; i < texts.length; i++){
-        info.textContent = `กำลังสกัดคำ ${i+1}/${texts.length}… (พบ ${cands.length} คำ)`;
-        const known = matchTerms(texts[i], s.gloss).slice(0, 200);
-        const sys = `You extract glossary candidates from a web novel (${SRCL[s.src] || SRCL.auto}) for Thai translation. Return ONLY a JSON array, no commentary. Each item: {"s": term exactly as written in the source, "t": Thai translation, "c": category}. Allowed categories: ${CATS.join(' | ')}.
-Include: character names, place names, organizations/sects, races/creatures, items/pills/artifacts, skills/techniques/realms/levels, forms of address/titles, recurring special terms.
-Exclude: ordinary vocabulary, generic pronouns, anything already in the known glossary.
-Naming rules for the Thai translation ("t"), by category:
-${catRuleText(s)}${s.genre ? '\nGenre: ' + s.genre : ''}`;
-        const usr = (known.length ? `<known_glossary>\n${known.map(e => `${e.s} = ${e.t}`).join('\n')}\n</known_glossary>\n\n` : '') + `<text>\n${texts[i]}\n</text>`;
-        let raw;
-        try { raw = await callAI({system: sys, user: usr, extract: true}, ctrl.signal); }
-        catch(e){ if (e.name === 'AbortError') throw e; info.textContent = 'ผิดพลาด: ' + e.message; if (fatal(e)) break; continue; }
-        for (const it of parseJSONArray(raw)){
-          const sv = String(it.s || '').trim(), tv = String(it.t || '').trim();
-          if (!sv || !tv || sv.length > 40) continue;
-          const k = sv.toLowerCase();
-          if (seen.has(k) || s.gloss.some(e => variants(e).includes(k))) continue;
-          seen.add(k); cands.push({s: sv, t: tv, c: CATS.includes(it.c) ? it.c : 'อื่นๆ', on: true});
-        }
-        draw();
-      }
-      info.textContent = cands.length ? `พบ ${cands.length} คำใหม่ ตรวจแก้แล้วกด “เพิ่มที่เลือก”` : 'ไม่พบคำใหม่';
-    } catch(e){ info.textContent = 'หยุดแล้ว'; }
-    ctrl = null; go.disabled = false;
-  }}, 'เริ่มสกัด');
-  sheet('สกัดคำด้วย AI', el('div', {}, el('label', {}, 'สกัดจาก'), src, el('div', {class:'btns'}, go), info, list),
-    [{label:'เลือกทั้งหมด/ไม่เลือก', onclick: () => { const on = !cands.every(c => c.on); cands.forEach(c => c.on = on); draw(); }},
-     {label:'เพิ่มที่เลือก', cls:'pri', onclick: () => {
-       let n = 0; for (const c of cands) if (c.on && c.s && c.t.trim()){ s.gloss.push({id: uid(), s: c.s, t: c.t.trim(), c: c.c, u: Date.now()}); n++; }
-       save(); closeSheet(); toast(`เพิ่ม ${n} คำเข้าคลังแล้ว`); rerender();
-     }}], () => { if (ctrl) ctrl.abort(); });
-}
-
-// --- check
-function computeIssues(s){
-  const res = [];
-  for (const ch of s.chapters){
-    const items = [];
-    ch.chunks.forEach((c, i) => {
-      const o = ch.out[i]; if (!o) return;
-      for (const e of matchTerms(c, s.gloss)){
-        if (thVariants(e).some(t => o.includes(t))) continue;
-        if (s.ignore[`${ch.id}:${i}:${e.id}`]) continue;
-        items.push({i, e, late: (e.u || 0) > (ch.t[i] || 0)});
-      }
+  /* ---------- prompt (rebuilds itself on every data change) ---------- */
+  function buildPrompt(){
+    var out=['[กติกาการแปล]'];
+    getRules().forEach(function(r){out.push('• '+r)});
+    out.push('','[คลังคำศัพท์'+(state.chapter!=null?' (อัปเดตถึงบทที่ '+state.chapter+')':'')+']');
+    var ws=sortedWords();
+    allCats().concat(['']).forEach(function(c){
+      var g=ws.filter(function(w){return (w.cat||'')===c});
+      if(!g.length)return;
+      out.push('',c||'อื่น ๆ');
+      g.forEach(function(w){out.push(w.zh+' = '+w.th+(w.note?' ('+w.note+')':''))});
     });
-    if (items.length) res.push({ch, items});
+    return out.join('\n');
   }
-  return res;
-}
-function renderCheck(){
-  const s = S(), v = $('v-check'); v.innerHTML = '';
-  const translated = s.chapters.filter(c => c.out.some(Boolean)).length;
-  const issues = computeIssues(s);
-  const total = issues.reduce((n, x) => n + x.items.length, 0);
-  v.append(el('div', {class:'top'}, el('div', {}, el('h2', {}, 'ตรวจงาน'), el('div', {class:'sub'}, 'เทียบคลังศัพท์กับคำแปลที่ได้แล้ว หาจุดที่ใช้คำไม่ตรงคลัง (เช่น เพิ่งเพิ่มหรือแก้คำหลังแปลไปแล้ว)'))));
-  if (!translated){ v.append(el('div', {class:'card empty'}, 'ยังไม่มีตอนที่แปลแล้ว')); return; }
-  if (!issues.length){ v.append(el('div', {class:'card empty'}, `ตรวจ ${translated} ตอนแล้ว ไม่พบคำที่ไม่ตรงคลัง ✓`)); return; }
-  v.append(
-    el('div', {class:'btns'}, el('button', {class:'pri', disabled: run.on, onclick: () => doTranslate(issues.map(x => ({chId: x.ch.id, idxs: [...new Set(x.items.map(i => i.i))]})))}, `แปลใหม่ทุกท่อนที่มีปัญหา (${total} จุด)`)),
-    ...issues.map(({ch, items}) => el('div', {class:'card', style:'margin-bottom:12px'},
-      el('div', {class:'item', style:'cursor:default;background:var(--soft)'},
-        el('div', {class:'l'}, el('div', {class:'v'}, ch.title), el('div', {class:'k'}, `${items.length} จุด`)),
-        el('button', {class:'sm', disabled: run.on, onclick: () => doTranslate([{chId: ch.id, idxs: [...new Set(items.map(x => x.i))]}])}, 'แปลท่อนเหล่านี้ใหม่')),
-      items.map(it => el('div', {class:'item', style:'cursor:default'},
-        el('div', {class:'l'}, el('div', {class:'k'}, `ท่อน ${it.i+1}` + (it.late ? ' · เพิ่ม/แก้คำหลังแปล' : '')), el('div', {class:'v'}, `${it.e.s} → ${it.e.t}`), el('div', {class:'k'}, 'ไม่พบคำนี้ในคำแปล')),
-        el('span', {style:'display:flex;gap:6px'},
-          el('button', {class:'sm', onclick: () => { curCh = ch.id; showSrc = true; show('reader'); }}, 'ดู'),
-          el('button', {class:'sm', onclick: () => { s.ignore[`${ch.id}:${it.i}:${it.e.id}`] = 1; save(); renderCheck(); }}, 'ละเว้น')))))));
-}
+  function refreshPrompt(){$('promptBox').value=buildPrompt()}
 
-// --- settings
-function renderSettings(){
-  const s = S(), cfg = C(), v = $('v-settings'); v.innerHTML = '';
-  const p = cfg.provider;
-  const keyIn = el('input', {type:'password', autocomplete:'off', placeholder:'วาง API key', value: cfg.keys[p] || '', onchange: e => { cfg.keys[p] = e.target.value.trim(); save(); }});
-  const row = (label, node) => [el('label', {}, label), node];
-  const styleSel = k => row(STYLE[k].label, sel(STYLE[k].opts.map(o => [o[0], o[1]]), s.style[k], x => { s.style[k] = x; save(); }));
-  v.append(
-    el('h2', {}, 'ตั้งค่า'),
-    el('h3', {}, 'AI ที่ใช้ (ใช้คีย์ของคุณเอง)'),
-    el('div', {class:'card', style:'padding:4px 14px 14px'},
-      row('ผู้ให้บริการ', sel(Object.keys(PROV).map(k => [k, PROV[k].name]), p, x => { cfg.provider = x; save(); renderSettings(); })),
-      row('API key', keyIn),
-      el('div', {class:'sub', style:'margin-top:4px'}, el('a', {href: PROV[p].link, target:'_blank', rel:'noopener'}, 'ขอ key ฟรี'), ' · key เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น'),
-      row('โมเดลสำหรับแปล', el('input', {value: cfg.models[p] || '', placeholder: PROV[p].model, onchange: e => { cfg.models[p] = e.target.value.trim(); save(); }})),
-      row('โมเดลสำหรับสกัดคำ (ว่าง = ใช้ตัวเดียวกับแปล)', el('input', {value: cfg.xmodels[p] || '', placeholder:'เช่น โมเดลรุ่นเล็กที่ถูกกว่า', onchange: e => { cfg.xmodels[p] = e.target.value.trim(); save(); }})),
-      row('ความยาวต่อท่อน (ตัวอักษร ใช้กับตอนที่เพิ่มใหม่)', el('input', {type:'number', min:500, max:8000, step:100, value: cfg.maxChars, onchange: e => { cfg.maxChars = +e.target.value || 2500; save(); }}))),
-    el('h3', {}, 'ตั้งค่าเรื่องนี้ (ตั้งครั้งเดียว ใช้กับทุกตอน)'),
-    el('div', {class:'card', style:'padding:4px 14px 14px'},
-      row('ชื่อเรื่อง', el('input', {value: s.name, onchange: e => { s.name = e.target.value.trim() || s.name; save(); renderStories(); }})),
-      row('ภาษาต้นฉบับ', sel([['auto','ตรวจจับอัตโนมัติ'],['Chinese','จีน'],['English','อังกฤษ'],['Korean','เกาหลี']], s.src, x => { s.src = x; save(); })),
-      row('แนวเรื่อง', sel(GENRES, s.genre, x => { s.genre = x; save(); })),
-      el('h3', {style:'margin-top:16px'}, 'สำนวนการแปล'),
-      Object.keys(STYLE).flatMap(styleSel),
-      row('คำสั่งเพิ่มเติม (เช่น พระเอกเรียกตัวเองว่า “ข้า”)', el('textarea', {style:'min-height:80px', onchange: e => { s.notes = e.target.value; save(); }}, s.notes))),
-    el('h3', {}, 'ชื่อและคำเฉพาะ (ใช้ตอนสกัดคำ และตอนแปลคำที่ยังไม่อยู่ในคลัง)'),
-    el('div', {class:'card', style:'padding:4px 14px 14px'},
-      Object.keys(CATRULES).flatMap(c => row(c, sel(CATRULES[c].map(o => [o[0], o[1]]), s.catRules[c], x => { s.catRules[c] = x; save(); })))),
-    el('h3', {}, 'สำรองข้อมูล'),
-    el('div', {class:'btns'},
-      el('button', {onclick: () => { const c = JSON.parse(JSON.stringify(DB)); c.cfg.keys = {}; download('novel-translator-backup.json', JSON.stringify(c)); }}, 'ส่งออกข้อมูลทั้งหมด'),
-      el('button', {onclick: () => { const f = el('input', {type:'file', accept:'.json', onchange: async e => {
-        try {
-          const d = JSON.parse(await e.target.files[0].text()); if (!d.stories) throw 0;
-          if (!confirm('นำเข้าจะแทนที่เรื่องทั้งหมดที่มีอยู่ ดำเนินการต่อ?')) return;
-          DB.stories = d.stories; DB.cur = d.cur; if (d.cfg) DB.cfg = {...d.cfg, keys: DB.cfg.keys}; save(); load(); show('chapters');
-        } catch(err){ toast('ไฟล์สำรองไม่ถูกต้อง'); }
-      }}); f.click(); }}, 'นำเข้าข้อมูลสำรอง'),
-      el('button', {class:'danger', disabled: DB.stories.length < 2, onclick: () => { if (confirm(`ลบเรื่อง “${s.name}” และทุกตอน?`)){ DB.stories = DB.stories.filter(x => x !== s); DB.cur = DB.stories[0].id; save(); show('chapters'); } }}, 'ลบเรื่องนี้')));
-}
+  /* ---------- render ---------- */
+  function render(){
+    var cats=allCats();
+    $('count').textContent=state.words.length+' คำ';
+    $('chapterBtn').textContent='อัปเดตถึงบทที่ '+(state.chapter==null||state.chapter===''?'–':state.chapter);
 
-load();
-show('chapters');
+    var sel=$('catSelect');sel.textContent='';
+    sel.appendChild(el('option',{value:'',text:'ทุกหมวดหมู่'}));
+    cats.forEach(function(c){sel.appendChild(el('option',{value:c,text:c}))});
+    sel.value=state.cat;
+
+    var chips=$('chips');chips.textContent='';
+    function chip(label,val,n){
+      chips.appendChild(el('button',{class:'chip',type:'button','aria-pressed':String(state.cat===val),text:label+' ('+n+')',
+        onclick:function(){state.cat=val;render()}}));
+    }
+    chip('ทั้งหมด','',state.words.length);
+    cats.forEach(function(c){chip(c,c,state.words.filter(function(w){return w.cat===c}).length)});
+
+    var list=$('list');list.textContent='';
+    var rows=filtered();
+    if(!state.ready){list.appendChild(el('div',{class:'empty',text:'กำลังโหลดคลังศัพท์…'}))}
+    else if(!rows.length){
+      list.appendChild(el('div',{class:'empty',text:state.words.length?'ไม่พบคำที่ตรงกับการค้นหา':'ยังไม่มีคำศัพท์ กด “+ เพิ่มคำ” เพื่อเริ่มต้น'}));
+    }else rows.forEach(function(w){
+      var ci=Math.max(0,cats.indexOf(w.cat))%4;
+      var item=el('div',{class:'item'},[
+        el('div',{class:'term'},[el('span',{class:'zh',text:w.zh}),el('span',{class:'eq',text:'='}),el('span',{class:'th',text:w.th})]),
+        w.cat?el('span',{class:'tag t'+ci,text:w.cat}):null,
+        w.note?el('div',{class:'note',text:w.note}):null
+      ]);
+      if(!(store&&store.readOnly)){
+        var acts=el('div',{class:'acts'});
+        acts.appendChild(el('button',{class:'link',type:'button',text:'แก้ไข',onclick:function(){openEditor(w)}}));
+        if(state.confirmId===w.id){
+          acts.appendChild(el('button',{class:'link danger',type:'button',text:'ยืนยันลบ',onclick:function(){removeWord(w.id)}}));
+          acts.appendChild(el('button',{class:'link',type:'button',text:'ยกเลิก',onclick:function(){state.confirmId=null;render()}}));
+        }else{
+          acts.appendChild(el('button',{class:'link danger',type:'button',text:'ลบ',onclick:function(){state.confirmId=w.id;render()}}));
+        }
+        item.appendChild(acts);
+      }
+      list.appendChild(item);
+    });
+    refreshPrompt();
+    if(lastExtract)showExtract(lastExtract);
+  }
+
+  function showTab(t){
+    state.tab=t;
+    ['vocab','extract','prompt'].forEach(function(k){$('p-'+k).hidden=(k!==t)});
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
+      if(b.getAttribute('data-tab')===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- actions ---------- */
+  function guarded(p,okMsg){
+    return p.then(function(){markSaved();if(okMsg)toast(okMsg)}).catch(function(e){
+      setStatus('บันทึกไม่สำเร็จ ('+(e&&e.code||'error')+') ลองใหม่อีกครั้ง');toast('บันทึกไม่สำเร็จ');
+    });
+  }
+  function saveWord(w){
+    var i=state.words.findIndex(function(x){return x.id===w.id});
+    if(i<0)state.words.push(w);else state.words[i]=w;
+    render();
+    return guarded(store.put(w),'บันทึกแล้ว');
+  }
+  function removeWord(id){
+    state.words=state.words.filter(function(x){return x.id!==id});
+    state.confirmId=null;render();
+    guarded(store.del(id),'ลบแล้ว');
+  }
+  function canEdit(){
+    if(store&&store.readOnly){toast('บัญชีนี้แก้ไขไม่ได้');return false}
+    return true;
+  }
+
+  function closeModal(){$('modal').textContent=''}
+  function sheet(title,children){
+    closeModal();
+    var bg=el('div',{class:'sheet-bg',onclick:function(e){if(e.target===bg)closeModal()}},[
+      el('div',{class:'sheet',role:'dialog','aria-label':title},[el('h2',{text:title})].concat(children))
+    ]);
+    $('modal').appendChild(bg);
+    return bg;
+  }
+  function labeled(label,input,id){return el('div',{},[el('label',{for:id,text:label}),input])}
+
+  function openEditor(w,prefill){
+    var pre=prefill||{};
+    var isNew=!w;
+    var zh=el('input',{class:'field',id:'f-zh',value:w?w.zh:(pre.zh||''),placeholder:'เช่น 張雲',lang:'zh'});
+    var th=el('input',{class:'field',id:'f-th',value:w?w.th:'',placeholder:'เช่น จางอวิ๋น'});
+    var cat=el('input',{class:'field',id:'f-cat',list:'cats',value:w?w.cat:(state.cat||DEFAULT_CATS[0]),placeholder:'เลือกหรือพิมพ์หมวดใหม่'});
+    var dl=el('datalist',{id:'cats'});allCats().forEach(function(c){dl.appendChild(el('option',{value:c}))});
+    var note=el('textarea',{class:'field',id:'f-note',placeholder:'หมายเหตุ (ไม่บังคับ) เช่น ปรากฏครั้งแรกบทที่ 12'});note.value=w?(w.note||''):'';
+    var err=el('div',{class:'status',role:'alert'});
+    var warned=false;
+    function submit(){
+      var z=zh.value.trim(),t=th.value.trim();
+      if(!z||!t){err.textContent='กรอกทั้งคำจีนและคำแปลก่อนบันทึก';return}
+      var dupe=state.words.some(function(x){return x.zh===z&&x.id!==(w&&w.id)});
+      if(dupe&&!warned){err.textContent='มีคำ “'+z+'” อยู่แล้ว กดบันทึกอีกครั้งถ้าต้องการเพิ่มซ้ำ';warned=true;return}
+      saveWord({id:w?w.id:uid(),zh:z,th:t,cat:cat.value.trim(),note:note.value.trim(),ts:w?(w.ts||Date.now()):Date.now()});
+      closeModal();
+    }
+    sheet(isNew?'เพิ่มคำใหม่':'แก้ไขคำ',[
+      labeled('คำจีน',zh,'f-zh'),labeled('คำแปล / คำอ่านไทย',th,'f-th'),labeled('หมวดหมู่',cat,'f-cat'),dl,labeled('หมายเหตุ',note,'f-note'),err,
+      el('div',{class:'row'},[
+        el('button',{class:'btn primary',type:'button',text:'บันทึก',onclick:submit}),
+        el('button',{class:'btn',type:'button',text:'ยกเลิก',onclick:closeModal})
+      ])
+    ]);
+    setTimeout(function(){(pre.zh?th:zh).focus()},50);
+  }
+
+  function exportObj(){
+    var groups={'ตัวละครและสิ่งมีชีวิต':'characters_and_creatures','สถานที่และขุมกำลัง':'places_and_factions','ระดับพลัง วิชา และไอเทม':'realms_arts_and_items'};
+    var out={meta:{updated_to_chapter:state.chapter,rules:getRules()}};
+    Object.keys(groups).forEach(function(c){out[groups[c]]=[]});
+    sortedWords().forEach(function(w){
+      var key=groups[w.cat]||'other_terms';
+      if(!out[key])out[key]=[];
+      var o={cn:w.zh,th:w.th,category:w.cat||''};
+      if(w.note)o.note=w.note;
+      out[key].push(o);
+    });
+    return out;
+  }
+
+  function openExport(){
+    var data=JSON.stringify(exportObj(),null,2);
+    var name='glossary-updated.json';
+    if(!dlCap){
+      if(window.claude){showCopy(data);return}
+      try{
+        var u=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+        var a=el('a',{href:u,download:name});document.body.appendChild(a);a.click();a.remove();
+        setTimeout(function(){URL.revokeObjectURL(u)},1500);toast('ดาวน์โหลดแล้ว');
+      }catch(e){showCopy(data)}
+      return;
+    }
+    dlCap.save({filename:name,data:data}).then(function(){toast('ดาวน์โหลดแล้ว')}).catch(function(e){
+      if(e&&e.code==='declined')return;
+      showCopy(data);
+    });
+  }
+  function showCopy(data){
+    var ta=el('textarea',{class:'field',id:'ex',readonly:'readonly',style:'min-height:220px;font-family:monospace;font-size:.8rem'});ta.value=data;
+    sheet('ดาวน์โหลดไฟล์ไม่ได้ในหน้านี้',[
+      el('div',{class:'status',text:'คัดลอกข้อความนี้ไปบันทึกเป็นไฟล์ .json เอง หรือเปิดหน้านี้ในเบราว์เซอร์เพื่อดาวน์โหลดโดยตรง'}),ta,
+      el('div',{class:'row'},[
+        el('button',{class:'btn primary',type:'button',text:'คัดลอกข้อความ',onclick:function(){copyText(data,ta)}}),
+        el('button',{class:'btn',type:'button',text:'ปิด',onclick:closeModal})
+      ])
+    ]);
+  }
+
+  /* reads the old site's file (groups of {cn, th, category, note}) and this page's own export */
+  function parseGlossary(obj){
+    var items=[];
+    function take(a){a.forEach(function(x){
+      if(!x||typeof x!=='object')return;
+      var zh=x.cn||x.zh,th=x.th;
+      if(zh&&th)items.push({zh:String(zh),th:String(th),cat:String(x.category||x.cat||''),note:String(x.note||'')});
+    })}
+    if(Array.isArray(obj))take(obj);
+    else if(obj&&typeof obj==='object')Object.keys(obj).forEach(function(k){if(Array.isArray(obj[k]))take(obj[k])});
+    var meta=(obj&&!Array.isArray(obj)&&obj.meta)||{};
+    var chapter=meta.updated_to_chapter!=null?meta.updated_to_chapter:(obj&&obj.chapter!=null?obj.chapter:null);
+    return {items:items,chapter:chapter,rules:Array.isArray(meta.rules)?meta.rules.map(String):null};
+  }
+
+  function openImport(){
+    var file=el('input',{type:'file',accept:'.json,application/json,text/plain',style:'display:none'});
+    document.body.appendChild(file);
+    file.addEventListener('cancel',function(){file.remove()});
+    file.addEventListener('change',function(){
+      var f=file.files&&file.files[0];
+      file.remove();
+      if(!f)return;
+      var r=new FileReader();
+      r.onload=function(){importText(String(r.result||''))};
+      r.onerror=function(){toast('อ่านไฟล์ไม่ได้')};
+      r.readAsText(f);
+    });
+    file.click();
+  }
+
+  function importText(text){
+    var obj;
+    try{obj=JSON.parse(text)}catch(e){toast('อ่านไฟล์ไม่ได้ ต้องเป็นไฟล์ .json');return}
+    var g=parseGlossary(obj);
+    if(!g.items.length){toast('ไม่พบรายการคำศัพท์ในไฟล์นี้');return}
+    var byZh={};state.words.forEach(function(w){byZh[w.zh]=w});
+    var added=0,updated=0,same=0,toWrite=[],seen={};
+    g.items.forEach(function(it){
+      var key=it.zh+'|'+it.th;if(seen[key])return;seen[key]=1;
+      var ex=byZh[it.zh];
+      if(!ex){
+        var w={id:uid(),zh:it.zh,th:it.th,cat:it.cat,note:it.note,ts:Date.now()+toWrite.length};
+        byZh[it.zh]=w;state.words.push(w);toWrite.push(w);added++;
+      }else if(ex.th!==it.th||(it.cat&&ex.cat!==it.cat)||(it.note&&ex.note!==it.note)){
+        ex.th=it.th;if(it.cat)ex.cat=it.cat;if(it.note)ex.note=it.note;toWrite.push(ex);updated++;
+      }else same++;
+    });
+    var chain=Promise.resolve();
+    for(var i=0;i<toWrite.length;i+=8)(function(part){
+      chain=chain.then(function(){return Promise.all(part.map(function(w){return store.put(w)}))});
+    })(toWrite.slice(i,i+8));
+    var patch={};
+    if(g.chapter!=null){state.chapter=g.chapter;patch.chapter=g.chapter}
+    if(g.rules&&g.rules.length)patch.rules=g.rules;
+    if(Object.keys(patch).length){
+      state.meta=Object.assign({},state.meta,patch);
+      chain=chain.then(function(){return store.setMeta(patch)});
+    }
+    render();
+    setStatus('กำลังบันทึก '+toWrite.length+' คำ…');
+    guarded(chain,'เพิ่มใหม่ '+added+' • อัปเดต '+updated+' • เหมือนเดิม '+same);
+  }
+
+  function editRules(){
+    if(!canEdit())return;
+    var ta=el('textarea',{class:'field',id:'rl',style:'min-height:200px'});ta.value=getRules().join('\n');
+    function save(){
+      var arr=ta.value.split('\n').map(function(x){return x.replace(/^\s*[•\-]\s*/,'').trim()}).filter(Boolean);
+      state.meta=Object.assign({},state.meta,{rules:arr});
+      refreshPrompt();closeModal();
+      guarded(store.setMeta({rules:arr}),'บันทึกกติกาแล้ว');
+    }
+    sheet('กติกาการแปล',[
+      el('div',{class:'status',text:'หนึ่งบรรทัดต่อหนึ่งข้อ จะอยู่บนสุดของพร้อมท์'}),ta,
+      el('div',{class:'row'},[
+        el('button',{class:'btn primary',type:'button',text:'บันทึก',onclick:save}),
+        el('button',{class:'btn',type:'button',text:'ยกเลิก',onclick:closeModal})
+      ])
+    ]);
+  }
+
+  function editChapter(){
+    if(!canEdit())return;
+    var inp=el('input',{class:'field',id:'ch',type:'number',inputmode:'numeric',min:'0',value:state.chapter==null?'':state.chapter,placeholder:'เช่น 1899'});
+    function save(){
+      var v=inp.value.trim();
+      state.chapter=v===''?null:Number(v);render();closeModal();
+      guarded(store.setMeta({chapter:state.chapter}),'บันทึกบทแล้ว');
+    }
+    sheet('อัปเดตถึงบทที่',[
+      labeled('บทล่าสุดที่เพิ่มคำศัพท์แล้ว',inp,'ch'),
+      el('div',{class:'row'},[
+        el('button',{class:'btn primary',type:'button',text:'บันทึก',onclick:save}),
+        el('button',{class:'btn',type:'button',text:'ยกเลิก',onclick:closeModal})
+      ])
+    ]);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')save()});
+    setTimeout(function(){inp.focus()},50);
+  }
+
+  /* ---------- extract new terms from Chinese source ---------- */
+  var lastExtract=null;
+  function extractTerms(text,min){
+    var runs=text.match(/[㐀-鿿]+/g)||[];
+    var counts={},total=0;
+    runs.forEach(function(r){
+      total+=r.length;
+      for(var n=2;n<=4;n++)for(var i=0;i+n<=r.length;i++){var g=r.substr(i,n);counts[g]=(counts[g]||0)+1}
+    });
+    var known={};state.words.forEach(function(w){known[w.zh]=1});
+    var cand=[],knownFound=0;
+    Object.keys(counts).forEach(function(g){
+      var c=counts[g];
+      if(c<min)return;
+      if(known[g]){knownFound++;return}
+      if(STOP.indexOf(g.charAt(0))>=0||STOP.indexOf(g.charAt(g.length-1))>=0)return;
+      cand.push({zh:g,n:c});
+    });
+    cand.sort(function(a,b){return b.zh.length-a.zh.length||b.n-a.n});
+    var kept=[];
+    cand.forEach(function(c){
+      if(kept.some(function(k){return k.zh.indexOf(c.zh)>=0&&k.n>=c.n*0.8}))return;
+      kept.push(c);
+    });
+    kept.sort(function(a,b){return b.n-a.n||b.zh.length-a.zh.length});
+    return {items:kept.slice(0,80),total:total,knownFound:knownFound,min:min};
+  }
+  function showExtract(r){
+    var out=$('exOut');out.textContent='';
+    var items=r.items.filter(function(i){return !state.hidden[i.zh]&&!state.words.some(function(w){return w.zh===i.zh})});
+    $('exStatus').textContent='พบคำใหม่ '+items.length+' คำ จากอักษรจีน '+r.total+' ตัว';
+    if(!items.length){
+      out.appendChild(el('span',{class:'status',text:r.total?'ไม่พบคำใหม่ที่ซ้ำถึงเกณฑ์ ลองลดจำนวนครั้งขั้นต่ำ':'ไม่พบอักษรจีนในข้อความนี้'}));
+      return;
+    }
+    out.appendChild(el('h2',{text:'คำที่ยังไม่มีในคลัง'}));
+    out.appendChild(el('span',{class:'status',text:'ระบบเดาจากคำที่ซ้ำกัน อาจมีเศษคำปนอยู่ ตรวจก่อนเพิ่มทุกครั้ง'}));
+    var res=el('div',{class:'res'});
+    items.forEach(function(i){
+      res.appendChild(el('div',{class:'item'},[
+        el('div',{class:'term'},[el('span',{class:'zh',text:i.zh}),el('span',{class:'count',text:'พบ '+i.n+' ครั้ง'})]),
+        el('span',{}),
+        el('div',{class:'acts'},[
+          el('button',{class:'link',type:'button',text:'+ เพิ่มเข้าคลัง',onclick:function(){if(canEdit())openEditor(null,{zh:i.zh})}}),
+          el('button',{class:'link',type:'button',text:'ข้าม',onclick:function(){state.hidden[i.zh]=1;showExtract(r)}})
+        ])
+      ]));
+    });
+    out.appendChild(res);
+  }
+
+  /* ---------- check a Thai translation against the glossary ---------- */
+  function checkTranslation(){
+    var text=$('thText').value;
+    var out=$('chkOut');out.textContent='';
+    if(!text.trim()){out.appendChild(el('span',{class:'status',text:'วางบทแปลภาษาไทยก่อน แล้วกด “ตรวจคำแปล”'}));return}
+    var found=[];
+    sortedWords().forEach(function(w){
+      if(!w.th)return;
+      var n=text.split(w.th).length-1;
+      if(n>0)found.push({w:w,n:n});
+    });
+    var left={};
+    (text.match(/[㐀-鿿]+/g)||[]).forEach(function(r){left[r]=(left[r]||0)+1});
+    var runs=Object.keys(left);
+    out.appendChild(el('div',{class:'status',role:'status',text:'พบคำจากคลัง '+found.length+' คำ • อักษรจีนตกค้าง '+runs.length+' จุด'}));
+
+    out.appendChild(el('div',{class:'sect',text:'อักษรจีนตกค้าง'}));
+    if(!runs.length)out.appendChild(el('div',{class:'status',text:'ไม่มีอักษรจีนหลงเหลือในบทแปล'}));
+    else{
+      var r1=el('div',{class:'res'});
+      runs.forEach(function(r){
+        var hits=state.words.filter(function(w){return r.indexOf(w.zh)>=0});
+        var item=el('div',{class:'item'},[
+          el('div',{class:'term'},[el('span',{class:'zh',text:r}),el('span',{class:'count',text:'× '+left[r]})]),el('span',{})
+        ]);
+        if(hits.length)item.appendChild(el('div',{class:'sugg',text:'ในคลัง: '+hits.map(function(w){return w.zh+' → '+w.th}).join(' • ')}));
+        else item.appendChild(el('div',{class:'note',text:'ยังไม่มีในคลัง'}));
+        r1.appendChild(item);
+      });
+      out.appendChild(r1);
+    }
+
+    out.appendChild(el('div',{class:'sect',text:'คำที่ตรงกับคลัง'}));
+    if(!found.length)out.appendChild(el('div',{class:'status',text:'ไม่พบคำแปลจากคลังในข้อความนี้'}));
+    else{
+      var r2=el('div',{class:'res'});
+      found.forEach(function(f){
+        r2.appendChild(el('div',{class:'item'},[
+          el('div',{class:'term'},[el('span',{class:'zh',text:f.w.zh}),el('span',{class:'eq',text:'='}),el('span',{class:'th',text:f.w.th})]),
+          el('span',{class:'count',text:'× '+f.n})
+        ]));
+      });
+      out.appendChild(r2);
+    }
+  }
+
+  /* ---------- wire up ---------- */
+  $('addBtn').addEventListener('click',function(){if(canEdit())openEditor(null)});
+  $('exportBtn').addEventListener('click',openExport);
+  $('importBtn').addEventListener('click',function(){if(canEdit())openImport()});
+  $('chapterBtn').addEventListener('click',editChapter);
+  $('catSelect').addEventListener('change',function(e){state.cat=e.target.value;render()});
+  $('search').addEventListener('input',function(e){state.q=e.target.value;render()});
+  $('exBtn').addEventListener('click',function(){
+    var t=$('srcText').value;
+    if(!t.trim()){$('exStatus').textContent='วางข้อความภาษาจีนก่อน';return}
+    state.hidden={};
+    lastExtract=extractTerms(t,Number($('minCount').value)||2);
+    showExtract(lastExtract);
+  });
+  $('refreshBtn').addEventListener('click',function(){refreshPrompt();toast('รีเฟรชแล้ว')});
+  $('copyPromptBtn').addEventListener('click',function(){var b=$('promptBox');copyText(b.value,b)});
+  $('checkBtn').addEventListener('click',checkTranslation);
+  $('rulesBtn').addEventListener('click',editRules);
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
+    b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))});
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+  function begin(s){
+    store=s;saveLabel=s.label;
+    s.start(function(words,meta){
+      state.words=words;state.meta=meta;
+      state.chapter=meta&&meta.chapter!=null?meta.chapter:null;
+      state.ready=true;render();
+      setStatus(s.readOnly?'โหมดอ่านอย่างเดียว • '+s.label:'พร้อมใช้งาน • บันทึกอัตโนมัติ • '+s.label);
+    });
+  }
+  showTab('vocab');
+  render();
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){dlCap=d}).catch(function(){})}
+  var useP=(window.claude&&window.claude.use)?window.claude.use('db'):Promise.resolve(null);
+  useP.then(function(db){
+    if(!db){begin(localStore());return}
+    var uP=window.claude.use('user').catch(function(){return null});
+    return uP.then(function(user){
+      return (user&&user.can?user.can('data.write'):Promise.resolve(null)).catch(function(){return null}).then(function(ok){
+        begin(dbStore(db,ok!==false));
+      });
+    });
+  }).catch(function(){begin(localStore())});
+})();
 </script>
-</body>
-</html>
