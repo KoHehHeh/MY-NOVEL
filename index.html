@@ -33,7 +33,7 @@
   --danger:#ff8a80; --ok:#7fdcb7; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 110px}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
 .wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1{margin:0;font-size:1.5rem;line-height:1.3;text-wrap:balance}
 h2{margin:0;font-size:1.1rem;line-height:1.35;text-wrap:balance}
@@ -78,20 +78,25 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
 .sugg{grid-column:1/-1;font-size:.88rem;color:var(--ok);overflow-wrap:anywhere}
 .sect{font-size:.85rem;font-weight:700;color:var(--muted);margin-top:6px}
 .prompt{min-height:240px;max-height:340px;font-size:.95rem;line-height:1.6}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);
-  padding:8px max(16px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
-.nav-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.tab{border:0;background:none;color:var(--muted);border-radius:20px;padding:12px 6px;font-size:.95rem;font-weight:500;cursor:pointer;line-height:1.3}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);padding-block:4px}
+.nav-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.tab{border:0;background:none;color:var(--muted);border-radius:999px;padding:11px 8px;font-size:.95rem;font-weight:500;cursor:pointer;line-height:1.3}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+.panel{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
 .tab[aria-current="page"]{background:var(--accent-soft);color:var(--fg);font-weight:700}
 .sheet-bg{position:fixed;inset:0;background:rgba(20,14,8,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20;
   padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .sheet{width:100%;max-width:560px;max-height:92%;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 .sheet label{font-size:.85rem;color:var(--muted);display:block;margin-bottom:4px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:30;max-width:92%}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:30;max-width:92%}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 </style>
 
 <div class="wrap">
+  <nav class="nav" aria-label="เมนูหลัก"><div class="nav-in">
+    <button class="tab" type="button" data-tab="vocab">คลังศัพท์</button>
+    <button class="tab" type="button" data-tab="prompt">พร้อมท์ / ตรวจงาน</button>
+  </div></nav>
   <div class="row" style="gap:10px 12px">
     <h1>คลังศัพท์นิยายจีน</h1>
     <button class="pill" id="chapterBtn" type="button" title="แก้ไขบทที่อัปเดตล่าสุด">อัปเดตถึงบทที่ –</button>
@@ -109,21 +114,6 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
     <input class="field" id="search" type="search" placeholder="ค้นหาคำจีน คำแปล หรือหมายเหตุ..." autocomplete="off">
     <div class="chips" id="chips"></div>
     <div class="list" id="list"></div>
-  </section>
-
-  <section class="panel" id="p-extract" hidden>
-    <div class="card">
-      <h2>สกัดคำศัพท์จากต้นฉบับภาษาจีน</h2>
-      <div><select class="field auto" id="minCount" aria-label="จำนวนครั้งขั้นต่ำ">
-        <option value="1">พบ 1 ครั้งขึ้นไป</option><option value="2" selected>พบ 2 ครั้งขึ้นไป</option>
-        <option value="3">พบ 3 ครั้งขึ้นไป</option><option value="5">พบ 5 ครั้งขึ้นไป</option></select></div>
-      <textarea class="field" id="srcText" style="min-height:220px" placeholder="วางเนื้อหานิยายภาษาจีนตอนใหม่ที่นี่ เพื่อสกัดคำศัพท์..." lang="zh"></textarea>
-      <div class="row between">
-        <span class="status" id="exStatus">พร้อมสกัดคำศัพท์ใหม่</span>
-        <button class="btn primary" id="exBtn" type="button">สกัดคำใหม่</button>
-      </div>
-    </div>
-    <div class="card" id="exOut"><span class="status">วางข้อความภาษาจีนแล้วกด “สกัดคำใหม่” เพื่อค้นหาคำที่ยังไม่มีในคลัง</span></div>
   </section>
 
   <section class="panel" id="p-prompt" hidden>
@@ -148,18 +138,12 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
   </section>
 </div>
 
-<nav class="nav" aria-label="เมนูหลัก"><div class="nav-in">
-  <button class="tab" type="button" data-tab="vocab">คลังศัพท์</button>
-  <button class="tab" type="button" data-tab="extract">สกัดคำ</button>
-  <button class="tab" type="button" data-tab="prompt">พร้อมท์ / ตรวจงาน</button>
-</div></nav>
 <div id="modal"></div>
 <div id="toast" class="toast" hidden></div>
 
 <script>
 (function(){
   var DEFAULT_CATS=['ตัวละครและสิ่งมีชีวิต','สถานที่และขุมกำลัง','ระดับพลัง วิชา และไอเทม'];
-  var STOP='的了是在不我他她你它也就都和着著说說這这那個个沒没有来來去到要可以會会還还又將将把被從从對对為为與与而但如果所什麼么';
   var state={words:[],chapter:null,cat:'',q:'',confirmId:null,ready:false,tab:'vocab',hidden:{},meta:{}};
   var store=null,saveLabel='',dlCap=null;
   var $=function(id){return document.getElementById(id)};
@@ -227,7 +211,7 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
     state.words.forEach(function(w){if(w.cat&&s.indexOf(w.cat)<0)s.push(w.cat)});
     return s;
   }
-  function sortedWords(){return state.words.slice().sort(function(a,b){return (a.ts||0)-(b.ts||0)})}
+  function sortedWords(){return state.words.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0)})}
   function filtered(){
     var q=state.q.trim().toLowerCase();
     return sortedWords().filter(function(w){
@@ -298,16 +282,15 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
       list.appendChild(item);
     });
     refreshPrompt();
-    if(lastExtract)showExtract(lastExtract);
   }
 
-  function showTab(t){
+  function showTab(t,go){
     state.tab=t;
-    ['vocab','extract','prompt'].forEach(function(k){$('p-'+k).hidden=(k!==t)});
+    ['vocab','prompt'].forEach(function(k){$('p-'+k).hidden=(k!==t)});
     Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
       if(b.getAttribute('data-tab')===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
-    window.scrollTo(0,0);
+    if(go)$('p-'+t).scrollIntoView({block:'start'});
   }
 
   /* ---------- actions ---------- */
@@ -450,12 +433,12 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
     var g=parseGlossary(obj);
     if(!g.items.length){toast('ไม่พบรายการคำศัพท์ในไฟล์นี้');return}
     var byZh={};state.words.forEach(function(w){byZh[w.zh]=w});
-    var added=0,updated=0,same=0,toWrite=[],seen={};
-    g.items.forEach(function(it){
+    var added=0,updated=0,same=0,toWrite=[],seen={},base=Date.now();
+    g.items.forEach(function(it,i){
       var key=it.zh+'|'+it.th;if(seen[key])return;seen[key]=1;
       var ex=byZh[it.zh];
       if(!ex){
-        var w={id:uid(),zh:it.zh,th:it.th,cat:it.cat,note:it.note,ts:Date.now()+toWrite.length};
+        var w={id:uid(),zh:it.zh,th:it.th,cat:it.cat,note:it.note,ts:base+(g.items.length-i)};
         byZh[it.zh]=w;state.words.push(w);toWrite.push(w);added++;
       }else if(ex.th!==it.th||(it.cat&&ex.cat!==it.cat)||(it.note&&ex.note!==it.note)){
         ex.th=it.th;if(it.cat)ex.cat=it.cat;if(it.note)ex.note=it.note;toWrite.push(ex);updated++;
@@ -514,57 +497,6 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
     setTimeout(function(){inp.focus()},50);
   }
 
-  /* ---------- extract new terms from Chinese source ---------- */
-  var lastExtract=null;
-  function extractTerms(text,min){
-    var runs=text.match(/[㐀-鿿]+/g)||[];
-    var counts={},total=0;
-    runs.forEach(function(r){
-      total+=r.length;
-      for(var n=2;n<=4;n++)for(var i=0;i+n<=r.length;i++){var g=r.substr(i,n);counts[g]=(counts[g]||0)+1}
-    });
-    var known={};state.words.forEach(function(w){known[w.zh]=1});
-    var cand=[],knownFound=0;
-    Object.keys(counts).forEach(function(g){
-      var c=counts[g];
-      if(c<min)return;
-      if(known[g]){knownFound++;return}
-      if(STOP.indexOf(g.charAt(0))>=0||STOP.indexOf(g.charAt(g.length-1))>=0)return;
-      cand.push({zh:g,n:c});
-    });
-    cand.sort(function(a,b){return b.zh.length-a.zh.length||b.n-a.n});
-    var kept=[];
-    cand.forEach(function(c){
-      if(kept.some(function(k){return k.zh.indexOf(c.zh)>=0&&k.n>=c.n*0.8}))return;
-      kept.push(c);
-    });
-    kept.sort(function(a,b){return b.n-a.n||b.zh.length-a.zh.length});
-    return {items:kept.slice(0,80),total:total,knownFound:knownFound,min:min};
-  }
-  function showExtract(r){
-    var out=$('exOut');out.textContent='';
-    var items=r.items.filter(function(i){return !state.hidden[i.zh]&&!state.words.some(function(w){return w.zh===i.zh})});
-    $('exStatus').textContent='พบคำใหม่ '+items.length+' คำ จากอักษรจีน '+r.total+' ตัว';
-    if(!items.length){
-      out.appendChild(el('span',{class:'status',text:r.total?'ไม่พบคำใหม่ที่ซ้ำถึงเกณฑ์ ลองลดจำนวนครั้งขั้นต่ำ':'ไม่พบอักษรจีนในข้อความนี้'}));
-      return;
-    }
-    out.appendChild(el('h2',{text:'คำที่ยังไม่มีในคลัง'}));
-    out.appendChild(el('span',{class:'status',text:'ระบบเดาจากคำที่ซ้ำกัน อาจมีเศษคำปนอยู่ ตรวจก่อนเพิ่มทุกครั้ง'}));
-    var res=el('div',{class:'res'});
-    items.forEach(function(i){
-      res.appendChild(el('div',{class:'item'},[
-        el('div',{class:'term'},[el('span',{class:'zh',text:i.zh}),el('span',{class:'count',text:'พบ '+i.n+' ครั้ง'})]),
-        el('span',{}),
-        el('div',{class:'acts'},[
-          el('button',{class:'link',type:'button',text:'+ เพิ่มเข้าคลัง',onclick:function(){if(canEdit())openEditor(null,{zh:i.zh})}}),
-          el('button',{class:'link',type:'button',text:'ข้าม',onclick:function(){state.hidden[i.zh]=1;showExtract(r)}})
-        ])
-      ]));
-    });
-    out.appendChild(res);
-  }
-
   /* ---------- check a Thai translation against the glossary ---------- */
   function checkTranslation(){
     var text=$('thText').value;
@@ -618,19 +550,12 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
   $('chapterBtn').addEventListener('click',editChapter);
   $('catSelect').addEventListener('change',function(e){state.cat=e.target.value;render()});
   $('search').addEventListener('input',function(e){state.q=e.target.value;render()});
-  $('exBtn').addEventListener('click',function(){
-    var t=$('srcText').value;
-    if(!t.trim()){$('exStatus').textContent='วางข้อความภาษาจีนก่อน';return}
-    state.hidden={};
-    lastExtract=extractTerms(t,Number($('minCount').value)||2);
-    showExtract(lastExtract);
-  });
   $('refreshBtn').addEventListener('click',function(){refreshPrompt();toast('รีเฟรชแล้ว')});
   $('copyPromptBtn').addEventListener('click',function(){var b=$('promptBox');copyText(b.value,b)});
   $('checkBtn').addEventListener('click',checkTranslation);
   $('rulesBtn').addEventListener('click',editRules);
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
-    b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))});
+    b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'),true)});
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 
