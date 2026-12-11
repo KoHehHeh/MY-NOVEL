@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>คลังศัพท์นิยายจีน</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="Personal glossary tool for a Chinese web novel translator. Keep Chinese terms with Thai transliterations, extract new repeated terms from pasted Chinese text, generate a translation prompt from the glossary automatically, and check a Thai translation against it. Autosaves, with JSON export and import. Similar to a translation term base.">
@@ -11,7 +13,7 @@
   --c2:#0f6b4f; --c2bg:#dff6ec; --c2line:#a7e3cb;
   --c3:#3b4fa8; --c3bg:#e6eafc; --c3line:#bcc6f1;
   --c4:#9a3a6a; --c4bg:#fbe5ef; --c4line:#f0bdd5;
-  --danger:#b3261e; --ok:#0f6b4f;
+  --danger:#b3261e; --ok:#0f6b4f; color-scheme:light;
   --font:'Noto Sans Thai','Noto Sans SC',system-ui,sans-serif;
   --zh:'Noto Sans SC','Noto Sans Thai',system-ui,sans-serif;
 }
@@ -32,7 +34,8 @@
   --c4:#f3a9c9; --c4bg:#40182d; --c4line:#6d2c4f;
   --danger:#ff8a80; --ok:#7fdcb7; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
 .wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1{margin:0;font-size:1.5rem;line-height:1.3;text-wrap:balance}
