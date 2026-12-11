@@ -53,7 +53,7 @@ textarea.field{border-radius:16px;resize:vertical;min-height:84px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:8px 16px;font-size:.92rem;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.panel{display:flex;flex-direction:column;gap:16px}
+.panel,.head{display:flex;flex-direction:column;gap:16px}
 .card{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .list{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
 .item{padding:14px 18px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
@@ -97,6 +97,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="tab" type="button" data-tab="vocab">คลังศัพท์</button>
     <button class="tab" type="button" data-tab="prompt">พร้อมท์ / ตรวจงาน</button>
   </div></nav>
+  <div class="head" id="vocabHead">
   <div class="row" style="gap:10px 12px">
     <h1>คลังศัพท์นิยายจีน</h1>
     <button class="pill" id="chapterBtn" type="button" title="แก้ไขบทที่อัปเดตล่าสุด">อัปเดตถึงบทที่ –</button>
@@ -107,6 +108,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="btn" id="exportBtn" type="button">Export</button>
     <button class="btn" id="importBtn" type="button">Import</button>
     <button class="btn primary" id="addBtn" type="button">+ เพิ่มคำ</button>
+  </div>
   </div>
 
   <section class="panel" id="p-vocab">
@@ -287,10 +289,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   function showTab(t,go){
     state.tab=t;
     ['vocab','prompt'].forEach(function(k){$('p-'+k).hidden=(k!==t)});
+    $('vocabHead').hidden=(t!=='vocab');
     Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
       if(b.getAttribute('data-tab')===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
-    if(go)$('p-'+t).scrollIntoView({block:'start'});
+    if(go)window.scrollTo(0,0);
   }
 
   /* ---------- actions ---------- */
