@@ -125,12 +125,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="card">
       <h2>พร้อมท์สำหรับนำไปใช้ในแชทใหม่</h2>
       <div class="row">
-        <button class="btn" id="refreshBtn" type="button">รีเฟรช</button>
+        <button class="btn primary" id="refreshBtn" type="button">บันทึก</button>
         <button class="btn primary" id="copyPromptBtn" type="button">คัดลอกพร้อมท์</button>
-        <button class="btn" id="rulesBtn" type="button">แก้กติกา</button>
       </div>
       <textarea class="field prompt" id="promptBox" aria-label="พร้อมท์"></textarea>
-      <span class="status">พร้อมท์อัปเดตเองทุกครั้งที่คลังศัพท์เปลี่ยน ถ้าแก้ข้อความเองแล้วกด “รีเฟรช” จะกลับเป็นฉบับล่าสุด</span>
+      <span class="status" id="promptNote"></span>
     </div>
     <div class="card">
       <div class="row between">
@@ -176,13 +175,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   }
 
   /* ---------- storage: shared db when available, otherwise this browser ---------- */
-  function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  var lsOK=false;
+  try{localStorage.setItem('vocab.t','1');lsOK=localStorage.getItem('vocab.t')==='1';localStorage.removeItem('vocab.t')}catch(e){lsOK=false}
+  function wnRead(){try{var n=window.name||'';return n.indexOf('VOCAB:')===0?JSON.parse(n.slice(6)):{}}catch(e){return {}}}
+  function wnWrite(o){try{window.name='VOCAB:'+JSON.stringify(o)}catch(e){}}
+  function lsGet(k,d){
+    try{var v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}
+    var w=wnRead();return w[k]!==undefined?w[k]:d;
+  }
+  function lsSet(k,v){
+    try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+    var w=wnRead();w[k]=v;wnWrite(w);
+  }
 
   function localStore(){
     var words=lsGet('vocab.words',[]),meta=lsGet('vocab.meta',{});
     return {
-      label:'เก็บในเบราว์เซอร์นี้',
+      label:lsOK?'เก็บในเบราว์เซอร์นี้':'สำรอง window.name (ปิดแท็บแล้วอาจหาย ให้ Export ไว้)',
       start:function(cb){cb(words.slice(),meta)},
       put:function(w){var i=words.findIndex(function(x){return x.id===w.id});if(i<0)words.push(w);else words[i]=w;lsSet('vocab.words',words);return Promise.resolve()},
       del:function(id){words=words.filter(function(x){return x.id!==id});lsSet('vocab.words',words);return Promise.resolve()},
@@ -240,8 +249,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     });
     return out.join('\n');
   }
-  function refreshPrompt(){$('promptBox').value=buildPrompt()}
-
+  function customPrompt(){var t=state.meta&&state.meta.promptText;return (typeof t==='string'&&t.trim())?t:''}
+  function refreshPrompt(force){
+    var box=$('promptBox'),custom=customPrompt();
+    var val=custom||buildPrompt();
+    if(force||document.activeElement!==box){if(box.value!==val)box.value=val}
+    $('promptNote').textContent=custom
+      ?'แสดงข้อความที่คุณบันทึกไว้ จึงไม่อัปเดตตามคลังศัพท์ ถ้าอยากใช้ฉบับจากคลังให้ลบข้อความในกล่องให้ว่างแล้วกด “บันทึก”'
+      :'พร้อมท์อัปเดตเองตามคลังศัพท์ ถ้าพิมพ์แก้หรือเพิ่มข้อความเอง ให้กด “บันทึก” ไม่อย่างนั้นข้อความที่แก้จะหายตอนรีเฟรชหน้า';
+    box.readOnly=!!(store&&store.readOnly);
+  }
+  function savePrompt(){
+    if(!canEdit())return;
+    var v=$('promptBox').value;
+    var text=(v.trim()===''||v===buildPrompt())?'':v;
+    state.meta=Object.assign({},state.meta,{promptText:text});
+    refreshPrompt(true);
+    guarded(store.setMeta({promptText:text}),'บันทึกพร้อมท์แล้ว');
+  }
   /* ---------- render ---------- */
   function render(){
     var cats=allCats();
@@ -466,24 +491,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     guarded(chain,'เพิ่มใหม่ '+added+' • อัปเดต '+updated+' • เหมือนเดิม '+same);
   }
 
-  function editRules(){
-    if(!canEdit())return;
-    var ta=el('textarea',{class:'field',id:'rl',style:'min-height:200px'});ta.value=getRules().join('\n');
-    function save(){
-      var arr=ta.value.split('\n').map(function(x){return x.replace(/^\s*[•\-]\s*/,'').trim()}).filter(Boolean);
-      state.meta=Object.assign({},state.meta,{rules:arr});
-      refreshPrompt();closeModal();
-      guarded(store.setMeta({rules:arr}),'บันทึกกติกาแล้ว');
-    }
-    sheet('กติกาการแปล',[
-      el('div',{class:'status',text:'หนึ่งบรรทัดต่อหนึ่งข้อ จะอยู่บนสุดของพร้อมท์'}),ta,
-      el('div',{class:'row'},[
-        el('button',{class:'btn primary',type:'button',text:'บันทึก',onclick:save}),
-        el('button',{class:'btn',type:'button',text:'ยกเลิก',onclick:closeModal})
-      ])
-    ]);
-  }
-
   function editChapter(){
     if(!canEdit())return;
     var inp=el('input',{class:'field',id:'ch',type:'number',inputmode:'numeric',min:'0',value:state.chapter==null?'':state.chapter,placeholder:'เช่น 1899'});
@@ -556,10 +563,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   $('chapterBtn').addEventListener('click',editChapter);
   $('catSelect').addEventListener('change',function(e){state.cat=e.target.value;render()});
   $('search').addEventListener('input',function(e){state.q=e.target.value;render()});
-  $('refreshBtn').addEventListener('click',function(){refreshPrompt();toast('รีเฟรชแล้ว')});
+  $('refreshBtn').addEventListener('click',savePrompt);
+  $('promptBox').addEventListener('input',function(){if(!(store&&store.readOnly))setStatus('มีข้อความที่ยังไม่ได้บันทึก กด “บันทึก”')});
   $('copyPromptBtn').addEventListener('click',function(){var b=$('promptBox');copyText(b.value,b)});
   $('checkBtn').addEventListener('click',checkTranslation);
-  $('rulesBtn').addEventListener('click',editRules);
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
     b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'),true)});
   });
